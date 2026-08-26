@@ -1,0 +1,187 @@
+body {
+  background-color: #170921;
+  height: 1200px;
+  opacity: 1;
+  color: #0b0e14;
+}
+
+/* Container thanh toán */
+.checkout-card {
+  background-color: #eaeef6;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  border: 1px solid #6b96ec;
+  border-radius: 20px;
+  max-width: 480px;
+  width: 100%;
+  padding: 30px 80px;
+}
+hr {
+  border: 1px solid #0b0b0b;
+  width: 100%;
+}
+
+/* Tiêu đề */
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 40px;
+  margin-bottom: 15px;
+}
+
+/* Tùy chỉnh Phương thức thanh toán */
+.payment-option {
+  background-color: #555b6a;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.form-check-input {
+  background-color: transparent;
+  border-color: #4b5563;
+  width: 1.2em;
+  height: 1.2em;
+  margin-top: 0;
+  margin-right: 12px;
+}
+
+.form-check-input:checked {
+  background-color: #ec4899; /* Màu hồng điểm nhấn */
+  border-color: #ec4899;
+}
+
+/* Nút kết nối ví */
+.wallet-item {
+  background-color: #7283a3;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wallet-info span {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.wallet-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.wallet-icon {
+  background-color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  padding: 2px;
+}
+
+.btn-connect {
+  background-color: #1e293b;
+  color: #ffffff;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+}
+
+.btn-connect:hover {
+  background: linear-gradient(150deg, #ec429d, #9b58da);
+  color: #fff;
+}
+
+/* Hộp thông báo đỏ */
+.alert-evm {
+  background-color: #881337;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 15px;
+  margin-bottom: 25px;
+}
+
+/* Tóm tắt giao dịch */
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.summary-label {
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.summary-value {
+  font-weight: 700;
+}
+
+.note-text {
+  color: #f10606;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+/* Ô nhập mã giảm giá */
+.promo-group .form-control {
+  background-color: #ffffff;
+  border: 1px solid #1e304d;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.promo-group .form-control::placeholder {
+  color: #6b7280;
+}
+
+.promo-group .form-control:focus {
+  background-color: #121d31;
+  border-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.btn-apply {
+  background: linear-gradient(150deg, #4d7eb5, #3452e6);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0 16px;
+  border: none;
+}
+
+.btn-apply:hover {
+  background: linear-gradient(150deg, #ec429d, #9b58da);
+  color: white;
+}
+.buy-btn {
+  width: 120px;
+  border: 0;
+  border-radius: 99px;
+  padding: 8px;
+  background: linear-gradient(150deg, #4d7eb5, #3452e6);
+  color: #fff;
+  font-weight: bold;
+}

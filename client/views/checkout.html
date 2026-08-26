@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>checkout</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="../../assets/css/auth-modal.css" />
+    <link rel="stylesheet" href="../../assets/css/checkout.css" />
+    <link rel="stylesheet" href="../../assets/css/index.css" />
+  </head>
+
+  <body>
+    <nav>
+      <div id="navbar-modal"></div>
+    </nav>
+    <div class="d-flex justify-content-center align-items-center min-vh-100">
+      <div class="checkout-card">
+        <!-- THÊM MỚI: Tóm tắt đơn hàng -->
+        <div
+          class="order-summary mb-4 p-3"
+          style="background: rgba(255, 255, 255, 0.05); border-radius: 8px"
+        >
+          <h6
+            class="text-black mb-2 text-center"
+            style="font-size: large; font-weight: bold; padding-bottom: 30px"
+            id="orderEventTitle"
+          ></h6>
+          <div class="d-flex justify-content-between text-warning small fs-6">
+            <span id="orderTicketType">-</span>
+            <span id="orderQty">-</span>
+          </div>
+        </div>
+
+        <!-- Phương thức thanh toán -->
+        <div class="mb-4 text-white">
+          <label class="payment-option">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="paymentMethod"
+              id="payCard"
+            />
+            <span class="fw-semibold">Thẻ tín dụng/thẻ ghi nợ (Paysafe)</span>
+          </label>
+
+          <label class="payment-option">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="paymentMethod"
+              id="payGPay"
+            />
+            <span class="fw-semibold"
+              ><i class="fa-brands fa-google me-1"></i> Google Pay</span
+            >
+          </label>
+
+          <label class="payment-option">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="paymentMethod"
+              id="payUSDC"
+              checked
+            />
+            <span class="fw-semibold">USDC</span>
+          </label>
+        </div>
+
+        <div class="wallet-item">
+          <div class="wallet-info">
+            <div class="wallet-icon">
+              <img
+                class="wallet-icon"
+                src="../../assets/images/Metamask_Wallet.png"
+                alt=""
+              />
+            </div>
+            <span id="metamask-address">Metamask Wallet</span>
+          </div>
+          <button class="btn btn-connect" id="connect-metamask-btn">
+            Conncet
+          </button>
+        </div>
+
+        <!-- Thông báo lỗi/nhắc nhở -->
+        <div class="alert-evm">
+          Lưu ý: Bạn phải có ít nhất 0.008 ETH trong ví để thanh toán phí giao
+          dịch.
+        </div>
+        <hr />
+        <div class="summary-row">
+          <span class="summary-label">Tổng số tiền cần gửi</span>
+          <span class="summary-value" id="totalAmount">9,99 đô la Mỹ</span>
+        </div>
+
+        <div class="summary-row">
+          <span class="summary-label">Phí giao dịch ETH</span>
+          <span class="summary-value">0.008 ETH</span>
+        </div>
+        <hr />
+        <p class="note-text" id="noteText"></p>
+
+        <!-- Mã giảm giá -->
+        <div class="mt-4">
+          <label class="text-black small mb-2 fw-semibold">Mã giảm giá</label>
+          <div class="input-group promo-group">
+            <input type="text" class="form-control" placeholder="Nhập mã" />
+            <button class="btn btn-apply" type="button">ÁP DỤNG</button>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="d-flex justify-content-center align-items-center">
+            <button class="buy-btn" id="purchaseNowBtn">Purchase Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="auth-modal-placeholder"></div>
+    <!-- Bootstrap JS (Optionally needed for some components) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="./checkout.js"></script>
+  </body>
+</html>

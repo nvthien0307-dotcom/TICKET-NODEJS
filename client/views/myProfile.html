@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../assets/css/myProfile.css" />
+    <link rel="stylesheet" href="../../assets/css/index.css">
+  </head>
+  <body>
+    <nav>
+      <div id="navbar-modal"></div>
+    </nav>
+
+  <main class="profile-main w-100 bg-danger">  <!-- Main Content Layout -->
+    <div class="container my-">
+      <div class="profile-card p-4 p-md-5">
+        <h2 class="text-center fw-bold mb-4 tracking-wide text-uppercase">
+          My Profile
+        </h2>
+
+        <div class="row g-4">
+          <!-- Left Sidebar Navigation -->
+          <div class="col-md-4 border-end-md border-secondary">
+            <div class="nav flex-column nav-pills custom-nav" role="tablist">
+              <button
+                class="nav-link active text-start fw-bold mb-2"
+                type="button"
+              >
+                MY PROFILE
+              </button>
+              <button class="nav-link text-start fw-bold mb-2" type="button">
+                SECURITY
+              </button>
+              <button class="nav-link text-start fw-bold mb-4" type="button">
+                MY VERIFICATION
+              </button>
+            </div>
+            <button
+              class="btn btn-outline-light rounded-pill px-4 py-2 fw-bold w-100 w-md-auto mt-2"
+            >
+              SIGN OUT
+            </button>
+          </div>
+
+          <!-- Right Content Area -->
+          <div class="col-md-8 ps-md-4">
+            <!-- Username Section -->
+            <div class="mb-4">
+              <label class="form-label fw-bold">Username</label>
+              <div class="input-group custom-input-group">
+                <span
+                  class="input-group-text bg-transparent text-secondary border-0"
+                  >@</span
+                >
+                <input
+                  type="text"
+                  class="form-control bg-transparent text-white border-0 shadow-none"
+                  value="fan40586739"
+                  readonly
+                />
+                <button
+                  class="btn btn-link text-white text-decoration-none fw-bold px-3"
+                >
+                  EDIT
+                </button>
+              </div>
+            </div>
+
+            <!-- Wallet Address Section -->
+            <div class="mb-4">
+              <div
+                class="d-flex justify-content-between align-items-center mb-2"
+              >
+                <label class="form-label fw-bold m-0"
+                  >FIFA Collect Wallet Address on FIFA Blockchain</label
+                >
+                <a href="#" class="text-white text-decoration-underline small"
+                  >View on Explorer <i class="bi bi-box-arrow-up-right"></i
+                ></a>
+              </div>
+              <div class="input-group custom-input-group p-1">
+                <input
+                  type="text"
+                  class="form-control bg-transparent text-white border-0 shadow-none ps-3"
+                  value="0xc1fe...9de310"
+                  readonly
+                />
+                <button class="btn btn-copy fw-bold px-4 rounded-pill">
+                  COPY
+                </button>
+              </div>
+              <p class="text-danger small mt-2">
+                We strongly recommend transferring a small test amount (USDC
+                only) first to confirm the transaction is correct. Be aware that
+                sending funds on any other chain might result in the permanent
+                loss of assets.
+              </p>
+            </div>
+
+            <!-- Personal Settings -->
+            <div class="mt-5">
+              <h5 class="fw-bold mb-3">Personal Settings</h5>
+
+              <div class="row g-3">
+                <div class="col-md-8">
+                  <select class="form-select custom-select text-white">
+                    <option selected>English</option>
+                    <option value="1">Tiếng Việt</option>
+                  </select>
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                  <span class="text-white small">Site Language</span>
+                </div>
+
+                <div class="col-md-8">
+                  <select class="form-select custom-select text-white">
+                    <option selected>Male</option>
+                    <option value="1">Female</option>
+                    <option value="2">Other</option>
+                  </select>
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                  <span class="text-white small">Gender</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></main>
+
+    <script>
+      // Nạp Navbar dùng chung
+      fetch("../../components/navbar-modal.html")
+        .then((response) => response.text())
+        .then((html) => {
+          const navbarPlaceholder = document.getElementById("navbar-modal");
+          if (navbarPlaceholder) {
+            navbarPlaceholder.innerHTML = html;
+
+            if (typeof renderNavbar === "function") {
+              renderNavbar();
+            }
+
+            // THÊM MỚI: gắn sự kiện nút Connect Wallet sau khi Navbar đã nạp xong
+            if (typeof attachWalletButtonListener === "function") {
+              attachWalletButtonListener();
+            }
+          }
+        })
+        .catch((error) => console.error("Lỗi tải Navbar:", error));
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

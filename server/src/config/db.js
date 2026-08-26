@@ -11,7 +11,7 @@ const pool = new Pool({
   host: process.env.DB_HOST,
 
   // Port PostgreSQL
-  // Thông thường PostgreSQL sử dụng port 5432
+  // Thông thường PostgreSQL sử dụng port 5435
   port: process.env.DB_PORT,
 
   // Tên database cần kết nối

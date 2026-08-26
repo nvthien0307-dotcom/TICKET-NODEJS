@@ -1,0 +1,108 @@
+<!-- NAVBAR -->
+<nav
+  class="navbar navbar-expand-lg sticky-top"
+  style="background-color: #170921"
+>
+  <div class="container">
+    <a
+      class="navbar-brand text-white d-flex align-items-center gap-2"
+      href="../view/home.html"
+    >
+      <i
+        class="bi bi-hexagon-fill text-magenta"
+        style="color: var(--accent-pink)"
+      ></i>
+      Meteas NFT
+    </a>
+    <button
+      class="navbar-toggler navbar-dark"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="../view/home.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"
+            >Marketplace <i class="bi bi-chevron-down small"></i
+          ></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"
+            >Community <i class="bi bi-chevron-down small"></i
+          ></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"
+            >Artist <i class="bi bi-chevron-down small"></i
+          ></a>
+        </li>
+      </ul>
+      <!-- SEARCH -->
+      <form class="d-flex my-3 my-lg-0 mx-lg-3">
+        <input class="search" type="search" placeholder="⌕ Search...." />
+      </form>
+
+      <!-- KHỐI TÀI KHOẢN (TỰ ĐỘNG CHUYỂN ĐỔI BẰNG JS) -->
+      <!-- 1. Khi CHƯA đăng nhập -->
+      <div id="auth-buttons" class="d-flex gap-2">
+        <button
+          class="btn btn-sm sign-in"
+          data-bs-toggle="modal"
+          data-bs-target="#authModal"
+          onclick="document.getElementById('login-tab')?.click()"
+        >
+          Sign in
+        </button>
+      </div>
+
+      <!-- 2. Khi ĐÃ đăng nhập -->
+      <div id="user-dropdown" class="dropdown d-none d-flex">
+        <button
+          class="btn btn-sm border-0 d-flex align-items-center gap-2 user-sig-in"
+          popovertarget="modal"
+          type="button"
+          data-bs-toggle="dropdown"
+          data-bs-display="static"
+        >
+          <i class="bi bi-person-circle fs-6"></i>
+          <span id="user-display-name">User</span>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-dark shadow">
+          <li>
+            <a class="dropdown-item" href="../views/myProfile.html">Profile</a>
+            <hr class="dropdown-divider sig-out" />
+          </li>
+          <li>
+            <hr class="dropdown-divider" />
+            <a class="dropdown-item" href="../views/my-ticket.html"
+              >My Tickets</a
+            >
+          </li>
+          <li id="admin-link-item" class="d-none">
+            <a class="dropdown-item" href="../view/admin.html"
+              >Duyệt Organizer</a
+            >
+          </li>
+          <li>
+            <hr class="dropdown-divider" />
+            <button class="sig-out" id="logout" onclick="logout()">
+              Sign out
+            </button>
+          </li>
+        </ul>
+        <button class="btn btn-sm user-sig-in" id="navbar-connect-wallet-btn">
+          <i class="me-1"></i>
+          <span id="navbar-wallet-text">Connect Wallet</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

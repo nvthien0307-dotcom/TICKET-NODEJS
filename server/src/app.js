@@ -21,6 +21,9 @@ app.use(cors());
 // }
 app.use(express.json());
 
+const authRouter = require("./router/auth.router");
+app.use("/api/auth", authRouter);
+
 // Route GET "/" để kiểm tra Backend có đang chạy hay không
 // Khi truy cập: http://localhost:3000/
 app.get("/", (req, res) => {

@@ -1,0 +1,162 @@
+/* 1. Theme Color Palette & Typography */
+:root {
+  --bg-dark: #0f1016;
+  --bg-card: #181924;
+  --border-color: #2a2c3d;
+  --accent-blue: #00d2ff;
+  --accent-purple: #d946ef;
+  --accent-pink: #ec4899;
+  --text-muted: #8a8d9b;
+}
+h4 {
+  color: var(--bg-dark);
+}
+.nav-auth {
+  border: 0;
+  background-color: #f2f2f4;
+  padding: 10px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+.nav-auth.active {
+  color: #e35808 !important;
+  font-weight: 600;
+}
+.user,
+.sign-in {
+  color: #9b9e9f;
+}
+.user-sig-in {
+  color: #bbf3eb;
+}
+
+/* 3. Register Card & Form Elements */
+/* .register-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 15px;
+} */
+
+.register-card {
+  background-color: #f2f2f4;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem; /* Giảm padding một chút để hiển thị đẹp hơn trên mobile */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+  width: 100%; /* Chiếm trọn width của .modal-dialog */
+}
+
+.modal-dialog {
+  max-width: 400px !important;
+  width: 90% !important;
+  margin: 1.75rem auto !important; /* Đảm bảo luôn nằm chính giữa */
+}
+
+.form-label {
+  font-size: 0.85rem;
+  color: #161b26;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.custom-input {
+  background-color: #d7d7d9;
+  border: 1px solid var(--border-color);
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+.custom-input:focus {
+  border-color: var(--accent-blue);
+  color: #0a0a0a;
+  box-shadow: 0 0 0 0.2rem rgba(0, 210, 255, 0.15);
+}
+
+.custom-input::placeholder {
+  color: #4a4e61;
+}
+
+/* Gradient Register Button */
+.btn-gradient {
+  background: linear-gradient(90deg, #c026d3, #a855f7);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px;
+  width: 50%;
+  transition:
+    opacity 0.2s,
+    transform 0.1s;
+}
+
+.btn-gradient:hover {
+  opacity: 0.95;
+  color: #0e0e0d;
+  transform: translateY(-1px);
+}
+
+.social-btn {
+  background-color: #161b26;
+  border: 1px solid var(--border-color);
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px;
+  width: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.social-btn:hover {
+  border-color: #cbcfe9;
+  color: #202020;
+}
+.social-btn.active {
+  border-color: #0dcaf0 !important; /* Mức màu sáng neon/cyan phù hợp với UI */
+  background-color: rgba(13, 202, 240, 0.15) !important;
+  color: #040404 !important;
+  font-weight: 600;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin: 20px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.divider::before {
+  margin-right: 0.5em;
+}
+.divider::after {
+  margin-left: 0.5em;
+}
+.sig-out {
+  background: none;
+  padding-left: 20px;
+  color: #ee0707;
+  border: none;
+  border-radius: 5px;
+}

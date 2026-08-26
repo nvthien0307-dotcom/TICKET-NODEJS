@@ -1,0 +1,82 @@
+:root {
+  --bg-dark: #12121e;
+  --card-bg: #1a1a2e;
+  --accent-color: #0d6efd;
+  --success-color: #198754;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  font:
+    14px QGY,
+    Arial,
+    sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mint-card {
+  background-color: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  max-width: 500px;
+  width: 100%;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Hiệu ứng Spinner tùy chỉnh */
+.custom-spinner {
+  width: 4rem;
+  height: 4rem;
+  border-width: 0.3em;
+}
+
+/* Ticket Badge & Highlight */
+.ticket-badge {
+  background: linear-gradient(135deg, #f39c12, #d35400);
+  color: #fff;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.ticket-info-box {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border-left: 4px solid var(--accent-color);
+}
+
+/* Animation ẩn/hiện mượt mà */
+.fade-step {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.fade-step.active {
+  display: block;
+  opacity: 1;
+}
+
+/* Icon checkmark hoành tráng */
+.success-icon {
+  font-size: 4.5rem;
+  color: var(--success-color);
+  animation: scaleUp 0.4s ease-in-out;
+}
+
+@keyframes scaleUp {
+  0% {
+    transform: scale(0);
+  }
+  80% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

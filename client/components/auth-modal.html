@@ -1,0 +1,282 @@
+<div class="modal fade" id="authModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content register-card">
+      <div class="modal-header border-0" style="height: 15px">
+        <button
+          type="button"
+          class="btn-close position-absolute top-0 end-0 m-3 active"
+          data-bs-dismiss="modal"
+          onclick="selectRole('buyer')"
+        ></button>
+      </div>
+
+      <div class="modal-body pt-0">
+        <ul class="nav nav-justified mb-4">
+          <li class="nav-item">
+            <button
+              class="nav-auth"
+              id="login-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#login"
+              type="button"
+            >
+              <span> Sign In</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-auth"
+              data-bs-toggle="pill"
+              data-bs-target="#register"
+              type="button"
+            >
+              <span>Create Account</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- LOGIN -->
+          <div class="tab-pane fade show active" id="login">
+            <form id="loginForm">
+              <div class="mb-3">
+                <label for="loginEmail" class="form-label">Email Address</label>
+                <input
+                  type="email"
+                  class="form-control custom-input"
+                  id="loginemail"
+                  placeholder="name@example.com"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="loginPassword" class="form-label">Password</label>
+                <input
+                  type="password"
+                  class="form-control custom-input"
+                  id="loginpassword"
+                  placeholder="Your password"
+                />
+              </div>
+
+              <!-- Đồng ý điều khoản -->
+              <div class="mb-4 form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input bg-dark border-secondary"
+                  id="regTermsLg"
+                />
+                <label
+                  class="form-check-label text-secondary small"
+                  for="regTerms"
+                >
+                  I agree to the
+                  <a href="#" class="text-info text-decoration-none"
+                    >Terms of Service</a
+                  >
+                  and
+                  <a href="#" class="text-info text-decoration-none"
+                    >Privacy Policy</a
+                  >
+                </label>
+              </div>
+
+              <div class="text-center">
+                <button
+                  type="submit"
+                  class="btn btn-gradient mb-3"
+                  onclick="loginAccount(event)"
+                >
+                  Sign In
+                </button>
+              </div>
+            </form>
+
+            <div class="divider">OR SIGN IN WITH</div>
+
+            <div
+              class="row g-2 d-flex justify-content-center align-items-center"
+            >
+              <div class="col-6">
+                <button class="btn w-100">
+                  <i class="bi bi-google"></i> Google
+                </button>
+              </div>
+            </div>
+
+            <div class="text-center mt-4">
+              <span class="text-secondary small">Don't have an account?</span>
+              <span
+                class="btn-link text-secondary text-decoration-none small fw-bold ms-1 p-0"
+              >
+                Create Account
+              </span>
+            </div>
+
+            <div class="divider">
+              <button class="text-info text-decoration-none border-0">
+                Forgot password
+              </button>
+            </div>
+          </div>
+          <!-- END LOGIN -->
+
+          <!-- REGISTER -->
+          <div class="tab-pane fade" id="register">
+            <!-- 1. NÚT CHỌN ROLE (Đã thêm id và onclick) -->
+            <div
+              class="row g-2 d-flex justify-content-center align-items-center mb-3"
+            >
+              <div class="col-6">
+                <button
+                  type="button"
+                  class="btn social-btn w-100 active"
+                  id="btnBuyer"
+                  onclick="selectRole('buyer')"
+                >
+                  User-Buyer
+                </button>
+              </div>
+              <div class="col-6">
+                <button
+                  type="button"
+                  class="btn social-btn w-100"
+                  id="btnOrganizer"
+                  onclick="selectRole('organizer')"
+                >
+                  Organizer
+                </button>
+              </div>
+            </div>
+
+            <form id="registerForm">
+              <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  class="form-control custom-input"
+                  id="full_name"
+                  placeholder="John Doe"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="regEmail" class="form-label">Email Address</label>
+                <input
+                  type="email"
+                  class="form-control custom-input"
+                  id="email"
+                  placeholder="name@example.com"
+                />
+              </div>
+
+              <!-- 2. KHỐI TRƯỜNG BỔ SUNG CHO ORGANIZER (Ẩn mặc định) -->
+              <div class="d-none" id="create-organizer">
+                <div class="mb-3">
+                  <label for="regCompanyName" class="form-label"
+                    >Company / Organization Name</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control custom-input"
+                    id="company_name"
+                    name="company_name"
+                    placeholder="e.g. Acme Events Co."
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="regTaxId" class="form-label"
+                    >Tax ID / Business Registration</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control custom-input"
+                    id="tax_code"
+                    name="tax_code"
+                    placeholder="e.g. 0123456789"
+                  />
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="regPassword" class="form-label">Password</label>
+                <input
+                  type="password"
+                  class="form-control custom-input"
+                  id="password"
+                  name="password"
+                  placeholder="Create a password"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="regConfirmPassword" class="form-label"
+                  >Confirm Password</label
+                >
+                <input
+                  type="password"
+                  class="form-control custom-input"
+                  id="regConfirmPassword"
+                  placeholder="Confirm your password"
+                />
+              </div>
+
+              <div class="mb-4 form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input bg-dark border-secondary"
+                  id="regTerms"
+                />
+                <label
+                  class="form-check-label text-secondary small"
+                  for="regTerms"
+                >
+                  I agree to the
+                  <a href="#" class="text-info text-decoration-none"
+                    >Terms of Service</a
+                  >
+                  and
+                  <a href="#" class="text-info text-decoration-none"
+                    >Privacy Policy</a
+                  >
+                </label>
+              </div>
+
+              <div class="text-center">
+                <button
+                  type="submit"
+                  class="btn btn-gradient mb-3"
+                  onclick="registerAccount(event)"
+                >
+                  Create Account
+                </button>
+              </div>
+            </form>
+
+            <div class="divider">OR REGISTER WITH</div>
+
+            <div
+              class="row g-2 d-flex justify-content-center align-items-center"
+            >
+              <div class="col-6">
+                <button class="btn w-100">
+                  <i class="bi bi-google"></i> Google
+                </button>
+              </div>
+            </div>
+
+            <div class="text-center mt-4">
+              <span class="text-secondary small">Already have an account?</span>
+              <button
+                type="button"
+                class="btn btn-link text-info text-decoration-none small fw-bold ms-1 p-0"
+              >
+                Sign In
+              </button>
+            </div>
+          </div>
+          <!-- End Register -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

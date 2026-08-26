@@ -1,0 +1,493 @@
+:root {
+  --bg-dark: #170921;
+  --card-bg: rgb(73, 71, 71);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --accent-purple: #c026d3;
+  --accent-pink: #e879f9;
+  --text-muted: #94a3b8;
+}
+
+@font-face {
+  font-family: QGY;
+  src: url("../assets/fonts/QGY.woff");
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  font:
+    14px QGY,
+    Arial,
+    sans-serif;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* 1. Header & Navigation */
+.navbar {
+  backdrop-filter: blur(16px);
+  padding: 18px 0;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.5px;
+}
+
+.nav-link {
+  color: #cbd5e1 !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 0 8px;
+}
+
+.nav-link:hover {
+  color: #fff !important;
+}
+
+.btn-login {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 6px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.btn-signup {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 6px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.search {
+  width: 300px;
+  max-width: 100%;
+  height: 34px;
+  padding: 8px 15px;
+  font-size: 14px;
+  border: solid 1px #333;
+  border-radius: 8px;
+  outline: none;
+  background: black;
+  color: rgb(138, 135, 135);
+}
+
+/* 2. Hero Section */
+.hero-section {
+  margin: 0;
+  position: relative;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.badge-nft {
+  background: linear-gradient(90deg, #d946ef, #8b5cf6);
+  padding: 2px 10px;
+  border-radius: 8px;
+  display: inline-block;
+  font-size: 35px;
+}
+
+.btn-explore {
+  background: linear-gradient(90deg, #c026d3, #a855f7);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.btn-how {
+  background: transparent;
+  color: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stat-box {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 8px 16px;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* 1. Khung chứa phải có position: relative */
+.hero-img-container {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+}
+
+/* 2. Ảnh hiển thị sắc nét hoàn toàn */
+.blended-character {
+  display: block;
+  width: 100%;
+  height: 700px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Làm mềm mép trái của ảnh khi hero vẫn hiển thị hai cột. */
+.hero-img-container::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: linear-gradient(to right, var(--bg-dark), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 3. Lớp phủ Gradient đè lên trên để hòa mượt vào màu nền card/body */
+.hero-img-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* 
+    Nửa trên (0%-40%) giữ ảnh rõ nét (transparent).
+    Nửa dưới (40%-100%) chuyển dần sang màu nền var(--bg-dark) hoặc màu card của bạn.
+  */
+  background: linear-gradient(
+    to bottom,
+    rgba(23, 9, 33, 0) 0%,
+    rgba(23, 9, 33, 0.2) 50%,
+    rgba(23, 9, 33, 0.8) 70%,
+    var(--bg-dark) 90%
+  );
+  pointer-events: none; /* Tránh cản trở click */
+}
+
+/* 3. Top Collection Grid */
+.section-title {
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin-bottom: 60px;
+}
+
+.bnt-top-month {
+  text-decoration: none;
+  color: white;
+}
+
+.collection-card {
+  border-radius: 12px;
+  background: linear-gradient(150deg, #3d3c3d, #686768);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.collection-card .flex-fill {
+  min-width: 0;
+}
+.collection-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 10px rgba(180, 140, 239, 0.6);
+  border: 1px solid #0df16c;
+}
+
+.collection-index {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  width: 10px;
+}
+
+.collection-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.collection-name {
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collection-meta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.collection-join-now {
+  text-decoration: none;
+  background: linear-gradient(90deg, #c026d3, #a855f7);
+  color: #fff;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+/* 4. Feature / About Section */
+.feature-banner {
+  padding: 40px;
+  margin: 60px 0;
+}
+.kt-img {
+  max-width: 80%;
+  height: auto;
+  margin-top: -50px;
+}
+.feature-image {
+  position: relative;
+  z-index: 1;
+}
+
+.feature-image::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 60%;
+  left: -80px;
+  top: 10%;
+  background: #d946ef;
+  filter: blur(70px);
+  opacity: 0.6;
+  z-index: -1;
+}
+
+/* 5. Top Creator Section */
+.creator-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 11px;
+  padding: 16px;
+  margin-top: 20px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.creator-card:hover {
+  transform: translateY(-5px);
+}
+
+.creator {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 11px;
+  margin-bottom: 15px;
+}
+
+.creator-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 6. Join Banner */
+.join-banner {
+  height: 300px;
+  background: linear-gradient(90deg, #d946ef 0%, #a855f7 50%, #6366f1 100%);
+  margin: 0;
+}
+.join-left {
+  padding: 20px 180px 0;
+}
+.join-img {
+  width: 70%;
+  height: 250px;
+  border-radius: 15px;
+  margin-top: 10px;
+  opacity: 0.85;
+}
+
+/* 7. Footer */
+footer {
+  padding: 50px 0 20px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+footer h6 {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+footer ul li {
+  margin-bottom: 8px;
+}
+
+footer ul li a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+footer ul li a:hover {
+  color: #fff;
+}
+
+/* Mobile layout */
+@media (max-width: 991.98px) {
+  .navbar {
+    padding: 12px 0;
+  }
+
+  .navbar-collapse {
+    padding: 12px 0 4px;
+  }
+
+  .navbar-nav .nav-link {
+    margin: 4px 0;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .navbar-collapse form,
+  .navbar-collapse #auth-buttons,
+  .navbar-collapse #user-dropdown {
+    width: 100%;
+  }
+
+  .navbar-collapse #user-dropdown {
+    justify-content: space-between;
+  }
+
+  .blended-character {
+    height: auto;
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .hero-img-container {
+    width: 100%;
+    max-width: 461px;
+    margin-inline: auto;
+  }
+
+  .hero-section + section {
+    margin-top: 24px !important;
+  }
+
+  .feature-banner {
+    padding: 32px 0;
+    margin: 36px 0;
+  }
+
+  .kt-img {
+    margin-top: 0;
+  }
+
+  .join-banner {
+    height: auto;
+  }
+
+  .join-left {
+    padding: 36px 24px;
+  }
+
+  .join-img {
+    width: 100%;
+    height: auto;
+    margin: 0 0 24px;
+    border-radius: 12px;
+    display: block;
+    padding: 5px 5px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-title {
+    font-size: 2.15rem;
+  }
+
+  .badge-nft {
+    font-size: 1.75rem;
+  }
+
+  .hero-section .d-flex.gap-3 {
+    gap: 0.75rem !important;
+  }
+
+  .stat-box {
+    padding: 8px;
+  }
+
+  .stat-number {
+    font-size: 1rem;
+  }
+
+  .collection-card {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .collection-avatar {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* The event carousel uses inline 20% columns for desktop.  On a phone that
+   leaves each card too narrow for its title and price. */
+@media (max-width: 767.98px) {
+  #creatorCarousel .row > .col-6 {
+    width: 50% !important;
+  }
+
+  #creatorCarousel .creator-card {
+    padding: 12px 8px;
+  }
+
+  #creatorCarousel .creator-card h6,
+  #creatorCarousel .text-magenta {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  #creatorCarousel .row > .col-6 {
+    width: 33.333333% !important;
+  }
+}
