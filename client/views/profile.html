@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/auth-modal.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="../css/profile.css">
+
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div id="navbar-placeholder"></div>
+  </nav>
+  <!-- End NAVBAR -->
+
+  <main class="profile-main w-100">
+    <!-- Main Content Layout -->
+    <div class="container my-">
+      <div class="profile-card p-4 p-md-5">
+
+        <div class="row g-4">
+
+          <!-- Left Sidebar Navigation -->
+          <div class="col-md-4 border-end-md">
+            <div class="nav flex-column nav-pills custom-nav" role="tablist">
+              <!-- <button class="nav-link active text-start fw-bold mb-2" type="button">
+                MY PROFILE
+              </button>
+               -->
+            <button class="nav-link text-start fw-bold mb-4" type="button" onclick="createWallet()">
+             CREATE WALLET
+              </button>
+              <button class="nav-link text-start fw-bold mb-4" type="button">
+                SAVE
+              </button>
+              <button class="nav-link text-start fw-bold mb-4" type="button" id="CREATE-EVENT" onclick="window.location.href='createEvent.html'">
+                CREATE EVENT
+              </button>
+            </div>
+            <button class="btn btn-outline-light rounded-pill px-4 py-2 
+            fw-bold w-100 w-md-auto mt-2 hover-sigout" id="logout" onclick="logout()" style="background: linear-gradient(90deg, #c026d3, #a855f7); border: none;" >
+              SIGN OUT
+            </button>
+          </div>
+
+          <!-- Right Content Area -->
+          <div class="col-md-8 ps-md-4">
+            <!-- Username Section -->
+            <div class="mb-4">
+              <label class="form-label fw-bold" style="color: #bdb8b8;">Username</label>
+                <div class="input-group custom-input-group p-1">
+                <span class="input-group-text bg-transparent text-secondary border-0">@</span>
+                <input type="text" class="form-control bg-transparent border-0 shadow-none ps-3 text-secondary" 
+               id="full-name"/>
+                <button class="btn btn-copy-edit">
+                  EDIT
+                </button>
+              </div>
+
+            </div>
+
+            <!-- Wallet Address Section -->
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <label class="form-label fw-bold m-0" style="color: #bdb8b8;">Wallet Address</label>
+                <a href="#" class="text-white text-decoration-underline small">View on Explorer <i
+                    class="bi bi-box-arrow-up-right"></i></a>
+              </div>
+
+              <div class="input-group custom-input-group p-1">
+                <input id="wallet-address" type="text" class="form-control text-secondary bg-transparent border-0 shadow-none ps-3"
+               />
+        
+                <button class="btn btn-copy-edit">
+                  COPY
+                </button>
+              </div>
+              
+              <!-- Deposit -->
+              <div class="deposit">
+                <div class="input-group custom-input-group p-1">
+                  <input
+                  id="depositAmount"
+                    type="number"
+                    class="form-control bg-transparent border-0 shadow-none ps-3"
+                   placeholder="amount..."
+                  />
+                </div>
+                <button class="btn btn-deposit" onclick="deposit()">
+                  DEPOSIT
+                </button>
+              </div>
+
+              <!-- Balance -->
+              <div class="balance-card">
+                <div>
+                  <span class="balance-label">BALANCE</span>
+                  <strong id="balanceAmount" class="balance-amount"></strong>
+                </div>
+                <button
+                  type="button"
+                  class="balance-toggle"
+                  id="balanceToggle"
+                  aria-label="Hide balance"
+                  title="Hide balance"
+                >
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              
+              <p class="text-danger small mt-2">
+                We strongly recommend transferring a small test amount (USDC
+                only) first to confirm the transaction is correct. Be aware
+                that sending funds on any other chain might result in the
+                permanent loss of assets.
+              </p>
+            </div>
+
+            <!-- Information -->
+            <div class="mt-5 iput-info-security">
+              <h6 class="fw-bold mb-3">INFORMATION</h6>
+              <div class="row g-3">
+                <div class="col-md-8">
+                  <input class="custom-select text-secondary" type="text" id="email">
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                  <span class="text-white small">Email</span>
+                </div>
+                <div class="col-md-8">
+                  <input class="custom-select text-secondary" type="text">
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                  <span class="text-white small">Phone Number</span>
+                </div>
+                <div class="col-md-8">
+                  <input class="custom-select text-secondary" type="text" id="company-name">
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                  <span class="text-white small" id="text-company">Company Name</span>
+                </div>
+                <div class="col-md-8">
+
+                  <input class="custom-select text-secondary" type="text" id="tax-code">
+                </div>
+
+                <div class="col-md-4 d-flex align-items-center">
+                  <span class="text-white small" id="text-tax-code">Tax code</span>
+                </div>
+              </div>
+            </div>
+            <!-- end Information -->
+
+            <!-- SECURITY -->
+            <div class="mt-5 iput-info-security">
+              <h6 class="fw-bold mb-3">SECURITY</h6>
+              <div class="row g-3">
+                <div class="col-md-8">
+                  <div class="security-password-field">
+                    <input
+                      class="custom-select text-secondary security-password-input"
+                      type="password"
+                      aria-label="Current Password"
+                     
+                    >
+                    <button
+                      type="button"
+                      class="password-toggle"
+                      aria-label="Show password"
+                      title="Show password"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                  <span class="text-white small">Current Password</span>
+                </div>
+                <div class="col-md-8">
+                  <div class="security-password-field">
+                    <input
+                      class="custom-select text-secondary security-password-input"
+                      type="password"
+                      aria-label="New Password"
+                      
+                    >
+                    <button
+                      type="button"
+                      class="password-toggle"
+                      aria-label="Show password"
+                      title="Show password"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                  <span class="text-white small">New Password</span>
+                </div>
+                <div class="col-md-8">
+                  <div class="security-password-field">
+                    <input
+                      class="custom-select text-secondary security-password-input"
+                      type="password"
+                      aria-label="Confirm Password"
+                    >
+                    <button
+                      type="button"
+                      class="password-toggle"
+                      aria-label="Show password"
+                      title="Show password"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                  <span class="text-white small">Confirm Password</span>
+                </div>
+              </div>
+            </div>
+            <!-- end SECURITY -->
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div id="footer-placeholder"></div>
+  </footer>
+  <!-- End FOOTER -->
+ 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/controllers/authController.js"></script>
+    <script src="../js/controllers/userController.js"></script>
+
+    <!-- Button ẩn hiện balance và password  -->
+   
+
+
+</body>
+
+</html>

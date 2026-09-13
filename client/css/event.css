@@ -121,18 +121,22 @@
   background: rgba(0, 0, 0, 0.4);
   border-radius: 14px;
   overflow: hidden;
-  height: 220px;
+  height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-
-.card-img-wrapper img {
+.img-overlay img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 10px;
-  object-position: center top;
+}
+
+.img-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(22, 22, 22, 0.3);
 }
 
 /* Inside Card Content */
@@ -162,14 +166,14 @@
 
 .inner-desc {
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: #909296;
   line-height: 1.5;
   margin-bottom: 16px;
 }
 
 .inner-tag {
   font-size: 0.7rem;
-  color: #64748b;
+  color: #9ef40a;
   font-weight: 500;
 }
 
@@ -184,13 +188,6 @@
 
 .nft-price {
   color: rgb(243, 137, 17);
-}
-
-.nft-name {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 8px;
 }
 
 .btn-view-nft {

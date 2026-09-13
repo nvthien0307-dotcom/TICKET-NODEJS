@@ -9,44 +9,82 @@ datasource db {
 }
 
 model users {
-  id                                                  Int               @id @default(autoincrement())
-  email                                               String            @unique @db.VarChar(255)
-  password_hash                                       String?           @db.VarChar(255)
-  wallet_address                                      String?           @unique @db.VarChar(42)
-  full_name                                           String            @db.VarChar(255)
-  role                                                user_role         @default(buyer)
-  is_active                                           Boolean           @default(true)
-  created_at                                          DateTime          @default(now()) @db.Timestamptz(6)
-  updated_at                                          DateTime          @default(now()) @db.Timestamptz(6)
-  organizer_staff_organizer_staff_organizer_idTousers organizer_staff[] @relation("organizer_staff_organizer_idTousers")
-  organizer_staff_organizer_staff_staff_idTousers     organizer_staff[] @relation("organizer_staff_staff_idTousers")
-  role_requests_role_requests_reviewed_byTousers      role_requests[]   @relation("role_requests_reviewed_byTousers")
-  role_requests_role_requests_user_idTousers          role_requests[]   @relation("role_requests_user_idTousers")
-}
-
-model organizer_staff {
-  id                                        Int      @id @default(autoincrement())
-  organizer_id                              Int
-  staff_id                                  Int
-  created_at                                DateTime @default(now()) @db.Timestamptz(6)
-  users_organizer_staff_organizer_idTousers users    @relation("organizer_staff_organizer_idTousers", fields: [organizer_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  users_organizer_staff_staff_idTousers     users    @relation("organizer_staff_staff_idTousers", fields: [staff_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-
-  @@unique([organizer_id, staff_id])
+  id                                             Int             @id @default(autoincrement())
+  email                                          String          @unique @db.VarChar(255)
+  password_hash                                  String?         @db.VarChar(255)
+  wallet_address                                 String?         @unique @db.VarChar(42)
+  full_name                                      String          @db.VarChar(255)
+  role                                           user_role       @default(buyer)
+  is_active                                      Boolean         @default(true)
+  created_at                                     DateTime        @default(now()) @db.Timestamptz(6)
+  updated_at                                     DateTime        @default(now()) @db.Timestamptz(6)
+  balance                                        Decimal         @default(0) @db.Decimal(18, 2)
+  events                                         events[]
+  role_requests_role_requests_reviewed_byTousers role_requests[] @relation("role_requests_reviewed_byTousers")
+  role_requests_role_requests_user_idTousers     role_requests[] @relation("role_requests_user_idTousers")
+  user_tickets                                   user_tickets[]
 }
 
 model role_requests {
-  id                                     Int            @id @default(autoincrement())
-  user_id                                Int
-  requested_role                         user_role      @default(organizer)
-  company_name                           String         @db.VarChar(255)
-  tax_code                               String         @db.VarChar(20)
-  status                                 request_status @default(pending)
-  reviewed_by                            Int?
-  reviewed_at                            DateTime?      @db.Timestamptz(6)
-  created_at                             DateTime       @default(now()) @db.Timestamptz(6)
-  users_role_requests_reviewed_byTousers users?         @relation("role_requests_reviewed_byTousers", fields: [reviewed_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  users_role_requests_user_idTousers     users          @relation("role_requests_user_idTousers", fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  id                Int            @id @default(autoincrement())
+  user_id           Int
+  requested_role    user_role      @default(organizer)
+  company_name      String         @db.VarChar(255)
+  tax_code          String         @db.VarChar(20)
+  status            request_status @default(pending)
+  reviewed_by       Int?
+  reviewed_at       DateTime?      @db.Timestamptz(6)
+  created_at        DateTime       @default(now()) @db.Timestamptz(6)
+  rejection_reason  String?
+  users_reviewed_by users?         @relation("role_requests_reviewed_byTousers", fields: [reviewed_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users_user_id     users          @relation("role_requests_user_idTousers", fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model events {
+  id           Int            @id @default(autoincrement())
+  organizer_id Int
+  title        String         @db.VarChar(255)
+  description  String?
+  location     String         @db.VarChar(255)
+  banner_image String?        @db.VarChar(500)
+  start_time   DateTime       @db.Timestamptz(6)
+  end_time     DateTime       @db.Timestamptz(6)
+  is_published Boolean        @default(false)
+  created_at   DateTime       @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime       @default(now()) @db.Timestamptz(6)
+  users        users          @relation(fields: [organizer_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  ticket_types ticket_types[]
+  user_tickets user_tickets[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model ticket_types {
+  id             Int            @id @default(autoincrement())
+  event_id       Int
+  name           String         @db.VarChar(100)
+  price          Decimal        @default(0.00) @db.Decimal(18, 2)
+  total_quantity Int
+  sold_quantity  Int            @default(0)
+  features       Json?
+  created_at     DateTime       @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime       @default(now()) @db.Timestamptz(6)
+  events         events         @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user_tickets   user_tickets[]
+}
+
+model user_tickets {
+  id             Int          @id @default(autoincrement())
+  user_id        Int
+  event_id       Int
+  ticket_type_id Int
+  quantity       Int
+  total_price    Decimal      @db.Decimal(10, 2)
+  tx_hash        String?      @db.VarChar(255)
+  status         ticketstatus @default(pending)
+  created_at     DateTime     @default(now()) @db.Timestamptz(6)
+  events         events       @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  ticket_types   ticket_types @relation(fields: [ticket_type_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users          users        @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
 enum user_role {
@@ -60,4 +98,12 @@ enum request_status {
   pending
   approved
   rejected
+  suspended
+}
+
+enum ticketstatus {
+  pending
+  valid
+  used
+  expired
 }

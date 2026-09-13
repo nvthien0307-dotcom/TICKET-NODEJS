@@ -13,16 +13,19 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
     />
-    <link rel="stylesheet" href="../assets/css/auth-modal.css" />
-    <link rel="stylesheet" href="./assets/css/event.css" />
-    <link rel="stylesheet" href="../assets/css/home.css" />
+
+    <link rel="stylesheet" href="../css/auth-modal.css" />
+    <link rel="stylesheet" href="../css/event.css" />
+    <link rel="stylesheet" href="../css/home.css" />
   </head>
 
   <body>
     <!-- NAVBAR -->
-    <div id="navbar-modal"></div>
+    <nav>
+      <div id="navbar-placeholder"></div>
+    </nav>
     <!-- End NAVBAR -->
-    <!-- <div></div> -->
+
     <main>
       <section
         class="nft-gallery-section py-5 position-relative overflow-hidden"
@@ -32,12 +35,12 @@
         <div class="bg-orb orb-right"></div>
 
         <div class="container position-relative z-2">
-          <!-- Header Section -->
+          <!-- Header Event -->
           <div class="mb-5">
             <div class="container" id="event-info"></div>
           </div>
 
-          <!-- Cards Grid Row (JavaScript sẽ render danh sách vé vào đây) -->
+          <!-- Vé -->
           <div
             class="row g-4 justify-content-center"
             id="ticket-type-list"
@@ -48,58 +51,14 @@
 
     <!-- FOOTER -->
     <footer>
-      <div class="container">
-        <div class="row gy-4">
-          <div class="col-lg-3 col-6">
-            <h6>About Us</h6>
-            <ul>
-              <li><a href="#">About Meteas NFT</a></li>
-              <li><a href="#">Career</a></li>
-              <li><a href="#">Community</a></li>
-              <li><a href="#">Blog</a></li>
-              <li><a href="#">Terms</a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-3 col-6">
-            <h6>Links</h6>
-            <ul>
-              <li><a href="#">RARI Token</a></li>
-              <li><a href="#">Bug Bounty</a></li>
-              <li><a href="#">Become A Partner</a></li>
-              <li><a href="#">Branding</a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-3 col-6">
-            <h6>Resources</h6>
-            <ul>
-              <li><a href="#">Help Center</a></li>
-              <li><a href="#">Platform Status</a></li>
-              <li><a href="#">Partners</a></li>
-              <li><a href="#">Blog</a></li>
-              <li><a href="#">Newsletter</a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-3 col-6">
-            <h6>Community</h6>
-            <div class="d-flex gap-3 fs-5">
-              <a href="#" class="text-secondary"
-                ><i class="bi bi-discord"></i
-              ></a>
-              <a href="#" class="text-secondary"
-                ><i class="bi bi-telegram"></i
-              ></a>
-              <a href="#" class="text-secondary"
-                ><i class="bi bi-twitter-x"></i
-              ></a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div id="footer-placeholder"></div>
     </footer>
-    <div id="auth-modal-placeholder"></div>
+    <!-- End FOOTER -->
+    <!-- VÙNG CHÈN DỘNG AUTH MODAL -->
+    <div id="auth-placeholder"></div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/controllers/authController.js"></script>
+    <script src="../js/controllers/eventlController.js"></script>
   </body>
 </html>

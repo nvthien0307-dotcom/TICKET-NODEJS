@@ -1,0 +1,84 @@
+/* Custom Palette matching My Profile dark theme */
+:root {
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --input-bg: white;
+  --input-border: #1e3258;
+  --purple-main: #b829ea;
+  --purple-gradient: linear-gradient(135deg, #a855f7 0%, #d946ef 100%);
+  --purple-glow: #c084fc;
+}
+
+/* Custom Global Styles */
+body {
+  background: radial-gradient(circle at 50% 0%, #1a0b36 0%, #080312 100%);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+/* Card Styling */
+.card-custom {
+  background: radial-gradient(circle at 50% 0%, #1a0b36 0%, #080312 100%);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.text-purple {
+  color: var(--purple-main) !important;
+}
+
+.text-purple-light {
+  color: var(--purple-glow) !important;
+}
+
+/* Input Fields */
+.form-control-custom {
+  background-color: var(--input-bg) !important;
+  border: 1px solid var(--input-border) !important;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+.form-control-custom:focus {
+  border-color: var(--purple-main) !important;
+  box-shadow: 0 0 12px rgba(184, 41, 234, 0.3) !important;
+}
+
+.form-control-custom::placeholder {
+  color: rgba(105, 104, 104, 0.55) !important;
+}
+
+/* Buttons */
+.btn-purple-gradient {
+  background: var(--purple-gradient);
+  border: none;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.btn-purple-gradient:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(217, 70, 239, 0.4);
+  color: #fff;
+}
+
+.btn-outline-purple {
+  border: 1px solid var(--purple-main);
+  color: var(--purple-main);
+}
+
+.btn-outline-purple:hover {
+  background-color: var(--purple-main);
+  color: #fff;
+}
+
+/* Dynamic Ticket Tier Box */
+.ticket-card-item {
+  background-color: rgba(28, 17, 43, 0.5) !important;
+}

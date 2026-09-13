@@ -6,7 +6,7 @@
   <div class="container">
     <a
       class="navbar-brand text-white d-flex align-items-center gap-2"
-      href="../view/home.html"
+      href="../views/home.html"
     >
       <i
         class="bi bi-hexagon-fill text-magenta"
@@ -26,13 +26,30 @@
     <div class="collapse navbar-collapse" id="mainNav">
       <ul class="navbar-nav mx-auto">
         <li class="nav-item">
-          <a class="nav-link" href="../view/home.html">Home</a>
+          <a class="nav-link" href="../views/home.html">Home</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#"
-            >Marketplace <i class="bi bi-chevron-down small"></i
-          ></a>
+
+        <!-- Events Menu Cấp 2 (Dropdown) -->
+        <li class="nav-item dropdown bg">
+          <a
+            class="nav-link"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Events <i class="bi bi-chevron-down small"></i>
+          </a>
+
+          <ul
+            class="dropdown-menu border-0 mt-4"
+            style="background-color: rgb(56, 55, 55)"
+            id="menu-2"
+          >
+            <!-- render event -->
+          </ul>
         </li>
+
         <li class="nav-item">
           <a class="nav-link" href="#"
             >Community <i class="bi bi-chevron-down small"></i
@@ -72,22 +89,23 @@
           data-bs-display="static"
         >
           <i class="bi bi-person-circle fs-6"></i>
-          <span id="user-display-name">User</span>
+          <span id="user-fullname">User</span>
         </button>
 
         <ul class="dropdown-menu dropdown-menu-dark shadow">
           <li>
-            <a class="dropdown-item" href="../views/myProfile.html">Profile</a>
+            <a class="dropdown-item" href="../views/profile.html">Profile</a>
             <hr class="dropdown-divider sig-out" />
           </li>
           <li>
             <hr class="dropdown-divider" />
-            <a class="dropdown-item" href="../views/my-ticket.html"
+            <a class="dropdown-item" href="../views/myTicket.html"
               >My Tickets</a
             >
           </li>
-          <li id="admin-link-item" class="d-none">
-            <a class="dropdown-item" href="../view/admin.html"
+          <li id="admin-item" class="d-none">
+            <hr class="dropdown-divider" />
+            <a class="dropdown-item" href="../views/admin.html"
               >Duyệt Organizer</a
             >
           </li>

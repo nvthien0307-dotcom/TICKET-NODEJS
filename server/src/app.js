@@ -16,13 +16,27 @@ app.use(cors());
 // Cho phép Express đọc dữ liệu JSON từ request body
 // Ví dụ:
 // POST /api/events
-// {
-//   "title": "Coldplay Live 2026"
-// }
 app.use(express.json());
 
+//Nhúng router vào
+//Gắn tiền tố cho đường dẫn
 const authRouter = require("./router/auth.router");
 app.use("/api/auth", authRouter);
+
+const adminRouter = require("./router/admin.router");
+app.use("/api/admin", adminRouter);
+
+const eventRouter = require("./router/event.router");
+app.use("/api/events", eventRouter);
+
+const userRouter = require("./router/user.router");
+app.use("/api/users", userRouter);
+
+const checkoutRouter = require("./router/checkOut.router");
+app.use("/api/checkout", checkoutRouter);
+
+const myTicketRouter = require("./router/myTicket.router");
+app.use("/api/myticket", myTicketRouter);
 
 // Route GET "/" để kiểm tra Backend có đang chạy hay không
 // Khi truy cập: http://localhost:3000/

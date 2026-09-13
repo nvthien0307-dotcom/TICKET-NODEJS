@@ -1,32 +1,205 @@
-
-body{
-     background-color: #252729;
-}
-/* Tùy chỉnh ảnh đại diện */
-.profile-img {
-  width: 120px;
-  height: 120px;
-  object-fit: cover;
-  border: 4px solid #fff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-/* Tùy chỉnh Tabs */
-.custom-pills .nav-link {
-  color: #6c757d;
-  font-weight: 500;
-  transition: all 0.2s ease-in-out;
+/* Custom Global Styles */
+body {
+  background: radial-gradient(circle at 50% 0%, #1a0b36 0%, #080312 100%);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  min-height: 100vh;
 }
 
-.custom-pills .nav-link.active {
-  background-color: #0d6efd;
-  color: #fff;
-  box-shadow: 0 4px 8px rgba(13, 110, 253, 0.25);
+.profile-main {
+  width: 100%;
+  color: #bdb8b8;
 }
 
-/* Tùy chỉnh Input Form */
-.form-control:focus,
-.form-select:focus {
-  border-color: #0d6efd;
-  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+/* Main Profile Card Container */
+.profile-card {
+  padding-top: 100px;
+  border-radius: 12px;
+}
+
+/* Navigation Links */
+.custom-nav .nav-link {
+  color: #8b9bb4;
+  border-radius: 0;
+  padding: 12px 16px;
+}
+
+.custom-nav .nav-link.active {
+  background-color: transparent;
+  color: #00aaff;
+  border-left: 3px solid #00aaff;
+}
+
+.custom-nav .nav-link:hover:not(.active) {
+  color: #ffffff;
+}
+
+/* Form Controls & Custom Inputs */
+.custom-input-group {
+  background-color: white;
+  border-radius: 8px;
+}
+.deposit {
+  width: 52%;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deposit .input-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-deposit {
+  background: linear-gradient(90deg, #c026d3, #a855f7);
+  margin-top: 3px;
+  margin-right: 5px;
+  width: 80px;
+  height: 40px;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 13px;
+  border: none;
+  border-radius: 8px !important;
+}
+.btn-deposit :hover {
+  color: black;
+}
+
+.balance-card {
+  width: 40%;
+  min-height: 70px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  background: linear-gradient(135deg, #241044, #12182f);
+  border: 1px solid rgba(168, 85, 247, 0.55);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.balance-label {
+  display: block;
+  margin-bottom: 4px;
+  color: #bdb8b8;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.balance-amount {
+  display: block;
+  min-width: 110px;
+  font-size: 18px;
+}
+
+.balance-toggle {
+  padding: 4px 6px;
+  color: #ffffff;
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.balance-toggle:hover {
+  color: #d8b4fe;
+}
+
+.custom-select {
+  background-color: white;
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+
+.custom-select:focus,
+.form-control:focus {
+  box-shadow: none;
+  border-color: #00aaff;
+}
+
+/* Buttons */
+.btn-copy-edit {
+  background: linear-gradient(90deg, #c026d3, #a855f7);
+  margin-top: 3px;
+  margin-right: 5px;
+  width: 80px;
+  height: 30px;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 12px;
+  border: none;
+  border-radius: 8px !important;
+}
+
+.btn-copy-edit:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  color: #161616;
+  box-shadow: 0 4px 15px rgba(217, 70, 239, 0.4);
+}
+
+.hover-sigout:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(217, 70, 239, 0.4);
+}
+
+.iput-info-security input {
+  width: 100%;
+  border: none;
+  color: #161616;
+}
+
+.security-password-field {
+  position: relative;
+  width: 500px;
+  overflow: hidden;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+.security-password-input {
+  padding-right: 45px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #4b5563;
+  background: transparent;
+  border: 0;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: #00aaff;
+}
+
+@media (max-width: 767.98px) {
+  .security-password-field {
+    width: 100%;
+  }
+}
+
+/* Responsive utilities */
+@media (min-width: 768px) {
+  .border-end-md {
+    border-right: 1px solid #1c2c4c !important;
+  }
 }

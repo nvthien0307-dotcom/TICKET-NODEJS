@@ -1,205 +1,96 @@
-const mockEvents = [
-  {
-    id: 1,
-    title: "Coldplay Live Music 2026",
-    startTime: "20-9-2026",
-    location: "Sân Vận Đông Quân Khu 7, TP.HCM",
-    img: "../../assets/images/1.jpg",
-    ticketTypes: [
-      {
-        id: 101,
-        name: "STANDARD PASS",
-        price: 50,
-        remaining: 1500,
-        features: [
-          { label: "General Admission", value: "GA Zone" },
-          { label: "Souvenir NFT Ticket", value: "Included" },
-          { label: "Priority Fast-Track", value: "No" },
-        ],
-      },
-      {
-        id: 102,
-        name: "PREMIUM PASS",
-        price: 90,
-        remaining: 1000,
-        features: [
-          { label: "Front standing Zone A", value: "Zone A" },
-          { label: "Souvenir NFT Ticket", value: "Included" },
-          { label: "Priority Fast-Track", value: "yes" },
-        ],
-      },
-      {
-        id: 103,
-        name: "VIP PASS",
-        price: 120,
-        remaining: 500,
-        features: [
-          { label: "Center stage", value: "Vip" },
-          { label: "Food", value: "Unlimited" },
-          { label: "Priority Fast-Track", value: "yes" },
-        ],
-      },
-    ],
-  },
-  {
-    id: 2,
-    title: "World Championship 2026",
-    startTime: "22-9-2026",
-    location: "Nhà thi đấu Phụ Thọ, TP.HCM",
-    img: "../../assets/images/2.jpg",
-    ticketTypes: [
-      {
-        id: 201,
-        name: "STANDARD PASS",
-        price: 50,
-        remaining: 1500,
-        features: [
-          { label: "General Admission", value: "GA Zone" },
-          { label: "Souvenir NFT Ticket", value: "Included" },
-          { label: "Priority Fast-Track", value: "No" },
-        ],
-      },
-      {
-        id: 202,
-        name: "PREMIUM PASS",
-        price: 90,
-        remaining: 1000,
-        features: [
-          { label: "Front standing Zone A", value: "Zone A" },
-          { label: "Souvenir NFT Ticket", value: "Included" },
-          { label: "Priority Fast-Track", value: "yes" },
-        ],
-      },
-      {
-        id: 203,
-        name: "VIP PASS",
-        price: 120,
-        remaining: 500,
-        features: [
-          { label: "Center stage", value: "Vip" },
-          { label: "Food", value: "Unlimited" },
-          { label: "Priority Fast-Track", value: "yes" },
-        ],
-      },
-    ],
-  },
-  {
-    id: 3,
-    title: "EDM Night Festival 2026",
-    startTime: "26-9-2026",
-    location: "Phố đi bộ Nguyễn Huệ, TP.HCM",
-    img: "../../assets/images/3.jpg",
-    ticketTypes: [
-      {
-        id: 301,
-        name: "STANDARD PASS",
-        price: 50,
-        remaining: 1500,
-        features: [
-          { label: "General Admission", value: "GA Zone" },
-          { label: "Souvenir NFT Ticket", value: "Included" },
-          { label: "Priority Fast-Track", value: "No" },
-        ],
-      },
-      {
-        id: 302,
-        name: "PREMIUM PASS",
-        price: 90,
-        remaining: 1000,
-        features: [
-          { label: "Front standing Zone A", value: "Zone A" },
-          { label: "Souvenir NFT Ticket", value: "Included" },
-          { label: "Priority Fast-Track", value: "yes" },
-        ],
-      },
-      {
-        id: 303,
-        name: "VIP PASS",
-        price: 120,
-        remaining: 500,
-        features: [
-          { label: "Center stage", value: "Vip" },
-          { label: "Food", value: "Unlimited" },
-          { label: "Priority Fast-Track", value: "yes" },
-        ],
-      },
-    ],
-  },
-];
+//Cấu hình màu sắc cho các thẻ
+const TEXT_COLORS = ["text-blue", "text-pink", "text-yellow"];
+const CARD_COLORS = ["card-blue", "card-pink", "card-yellow"];
 
-// Map cấu hình theme neon và màu chữ theo tên vé
-const cardThemeMap = {
-  "STANDARD PASS": "card-blue",
-  "PREMIUM PASS": "card-pink",
-  "VIP PASS": "card-yellow",
-};
+async function detailEvent() {
+  try {
+    //Lấy toàn bộ chuổi sau dấu ? từ URL của trình duyệt web
+    const params = new URLSearchParams(window.location.search);
+    //Lấy giá trị từ biến id với giá trị tương ứng từ chuỗi params
+    const evId = params.get("id");
 
-const colorMap = {
-  "STANDARD PASS": "text-blue",
-  "PREMIUM PASS": "text-pink",
-  "VIP PASS": "text-yellow",
-};
+    if (!evId) return alert("Không tìm thấy ID sự kiện");
 
-// Lấy thông số từ URL
-const params = new URLSearchParams(window.location.search);
-const eventId = Number(params.get("id")) || 1; // Mặc định về event 1 nếu URL không truyền id
+    const res = await fetch(`http://localhost:3000/api/events/${evId}`, {
+      method: "GET",
+    });
 
-const currentEvent = mockEvents.find((event) => event.id === eventId);
+    if (!res) {
+      return alert("Lỗi gọi API");
+    }
 
-if (currentEvent) {
-  // Render thông tin chi tiết sự kiện
-  const eventInfoEl = document.getElementById("event-info");
-  if (eventInfoEl) {
-    eventInfoEl.innerHTML = `     
-        <div class="info-event">
-  <h1>${currentEvent.title}</h1>
+    const data = await res.json();
+    const currentEvent = data.event;
 
-  <p class="location-event">
+    if (currentEvent) {
+      // Render thông tin chi tiết sự kiện
+      const eventInfoEl = document.getElementById("event-info");
 
-    <!-- Ngày -->
-    <span>
-      <i class="bi bi-calendar-event me-2"></i>
-      ${currentEvent.startTime}
-    </span>
+      if (eventInfoEl) {
+        eventInfoEl.innerHTML = `
+      <div class="info-event">
+        <h1>${currentEvent.title}</h1>
+        <p class="location-event">
+          <!-- Ngày -->
+          <span>
+            <i class="bi bi-calendar-event me-2"></i>
+            ${new Date(currentEvent.start_time).toLocaleDateString("vi-VN")}
+          </span>
+          <span>
+            <i class="bi bi-calendar-event me-2"></i>
+            ${new Date(currentEvent.end_time).toLocaleDateString("vi-VN")}
+          </span>
 
-    <!-- Địa điểm -->
-    <span class="d-block d-lg-inline mt-2">
-      <i class="bi bi-geo-alt me-2"></i>
-      ${currentEvent.location}
-    </span>
+          <!-- Địa điểm -->
+          <span class="d-block d-lg-inline mt-2">
+            <i class="bi bi-geo-alt me-2"></i>
+            ${currentEvent.location}
+          </span><br><br>
+          <span class="d-block d-lg-inline mt-2">
+            ${currentEvent.description || ""}
+          </span>
+        </p>
+      </div>`;
+      }
 
-  </p>
-</div>             
-    `;
-  }
+      // Render hạng vé
+      const listTickets = document.getElementById("ticket-type-list");
 
-  // Render danh sách các hạng vé
-  const listContainer = document.getElementById("ticket-type-list");
+      if (listTickets && currentEvent.ticket_types) {
+        //Sắp xếp id vé theo thứ tự tăng dần
+        const sortedTicketTypes = [...currentEvent.ticket_types].sort(
+          (a, b) => a.id - b.id,
+        );
+        const ticketHTML =
+          currentEvent.ticket_types &&
+          sortedTicketTypes
+            .map((type, index) => {
+              // Lấy màu
+              const colorClass = TEXT_COLORS[index % TEXT_COLORS.length];
+              const cardThemeClass = CARD_COLORS[index % CARD_COLORS.length];
 
-  if (listContainer) {
-    listContainer.innerHTML = "";
+              const featuresHTML = (type.features || [])
+                .map(
+                  (f) => `
+            <div class="d-flex justify-content-between align-items-center">
+              <p>${f.label}</p>
+              <p>${f.value}</p>
+            </div>
+          `,
+                )
+                .join("");
 
-    currentEvent.ticketTypes.forEach((type) => {
-      const colorClass = colorMap[type.name] || "text-light";
-      const cardThemeClass = cardThemeMap[type.name] || "card-blue";
-
-      const featuresHTML = type.features
-        .map(
-          (f) => `
-        <div class="d-flex justify-content-between align-items-center">
-          <p>${f.label}</p>
-          <p>${f.value}</p>
-        </div>
-      `,
-        )
-        .join("");
-
-      listContainer.innerHTML += `
-        <div class="col-lg-4 col-md-6">
+              return `
+        <div class="col-lg-4 col-md-6 mb-4">
           <div class="nft-item">
             <div class="crystal-card ${cardThemeClass}">
               <div class="card-img-wrapper">
-                <img  class="img-fluid" src="${currentEvent.img}" alt="${type.name}" />
+                <div class="img-overlay">
+                <img 
+                  src="${type.banner_image || type.image || currentEvent.banner_image}" 
+                  alt="${type.name}" 
+                />
+                </div>
               </div>
               <div class="card-inner-info text-center">
                 <div class="divider-line ${colorClass}">
@@ -208,107 +99,146 @@ if (currentEvent) {
                 <p class="inner-desc">
                   Choose your preferred ticket class and enjoy exclusive access, premium benefits, and unforgettable experiences.
                 </p>
-                <span class="inner-tag ${colorClass}"">NFT TICKET</span>
+                <span class="inner-tag">NFT TICKET</span>
               </div>
             </div>
-            <div class="nft-meta mt-3 a-white">
+            <div class="nft-meta mt-5 a-white">
               ${featuresHTML}
              
-               <div class="d-flex justify-content-between align-items-center">
-               <p class="nft-price">Price</p>
-               <p class="nft-price">$${type.price}</p>
-               </div>
-                <div class="d-flex justify-content-between align-items-center">
-                <p id="remaining-${type.id}">Remaining</p>
-                <p id="remaining-${type.id}">${type.remaining}</p>
-               </div>
-              <div class="feature-row d-flex justify-content-between align-items-center mb-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <p class="nft-price">Price</p>
+                <p class="nft-price">$${type.price}</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <p>Total Quantity</p>
+                <p id="total-${type.id}">${type.total_quantity}</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <p>Sold Quantity</p>
+                <p id="sold-${type.id}">${type.sold_quantity || 0}</p>
+              </div>
+              
+              <div class="feature-row d-flex justify-content-between align-items-center mb-5">
                 <span>Quantity</span>
                 <div class="quantity">
-                  <button type="button" class="btn btn-sm" data-id="${type.id}" data-delta="-1">−</button>
-                  <span id="qty-${type.id}">0</span>
-                  <button type="button" class="btn btn-sm"data-id="${type.id}" data-delta="1">+</button>
+                  <button type="button" class="btn btn-sm btn-outline-light btn-qty" data-id="${type.id}" data-delta="-1">−</button>
+                  <span id="qty-${type.id}" class="mx-2">0</span>
+                  <button type="button" class="btn btn-sm btn-outline-light btn-qty" data-id="${type.id}" data-delta="1">+</button>
                 </div>
               </div>
 
-              <div class="text-center"> <button class="buy-btn" data-buy="${type.id}">
-                BUY NOW
-              </button></div>
+              <div class="text-center">
+                <button class="buy-btn" data-buy="${type.id}" data-price="${type.price}" data-title="${currentEvent.title}" data-name="${type.name}">
+                  BUY NOW
+                </button>
+              </div>
              
             </div>
           </div>
-        </div>
-      `;
-    });
-
-    // Xử lý sự kiện tăng/giảm số lượng
-    listContainer.addEventListener("click", function (event) {
-      if (event.target.dataset.delta) {
-        const id = event.target.dataset.id;
-        const delta = Number(event.target.dataset.delta);
-        const qtySpan = document.getElementById(`qty-${id}`);
-
-        if (qtySpan) {
-          let currentQty = Number(qtySpan.textContent);
-          currentQty = currentQty + delta;
-
-          if (currentQty < 0) currentQty = 0;
-          if (currentQty > 10) {
-            currentQty = 10;
-            alert("Mỗi hạng vé chỉ được mua tối đa 10 vé.");
-          }
-
-          qtySpan.textContent = currentQty;
-        }
+        </div>`;
+            })
+            .join("");
+        // Gộp mảng chuỗi HTML thành 1 chuỗi duy nhất
+        listTickets.innerHTML = ticketHTML;
       }
-    });
-
-    // Xử lý sự kiện Buy Now
-    listContainer.addEventListener("click", function (event) {
-      if (event.target.dataset.buy) {
-        const id = event.target.dataset.buy;
-        const qtySpan = document.getElementById(`qty-${id}`);
-        const qty = qtySpan ? Number(qtySpan.textContent) : 0;
-
-        if (qty === 0) {
-          alert("Vui lòng chọn số lượng trước khi mua.");
-          return;
-        }
-
-        const currentUser = JSON.parse(localStorage.getItem("loggedInUser"));
-        if (!currentUser) {
-          alert("Vui lòng đăng nhập để mua vé.");
-          const modalEl = document.getElementById("authModal");
-          if (modalEl && window.bootstrap) {
-            new bootstrap.Modal(modalEl).show();
-          }
-          return;
-        }
-
-        window.location.href = `../checkout/checkout.html?eventId=${currentEvent.id}&ticketTypeId=${id}&qty=${qty}`;
-      }
-    });
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Lỗi kết nối server");
   }
 }
 
-// Nạp Modal Auth & Navbar
-fetch("../../components/auth-modal.html")
-  .then((response) => response.text())
-  .then((html) => {
-    const placeholder = document.getElementById("auth-modal-placeholder");
-    if (placeholder) placeholder.innerHTML = html;
-  })
-  .catch((err) => console.error("Lỗi nạp auth-modal:", err));
 
-fetch("../../components/navbar-modal.html")
-  .then((response) => response.text())
-  .then((html) => {
-    const navbarPlaceholder = document.getElementById("navbar-modal");
-    if (navbarPlaceholder) {
-      navbarPlaceholder.innerHTML = html;
-      if (typeof renderNavbar === "function") renderNavbar();
-      if (typeof attachWalletButtonListener === "function")
-        attachWalletButtonListener();
+//Gọi hàm
+document.addEventListener("DOMContentLoaded", detailEvent);
+
+/// Xử lý nút bấm số lượng
+// Tạo Object rỗng để lưu trữ số lượng vé của từng loại vé theo id -> Key: ticketTypeId, Value: quantity
+const quantities = {};
+
+// Lắng nghe sự kiện khi bấm nút
+document.addEventListener("click", (event) => {
+  // target.closest để người dùng bấm trong khu vực nút
+  const qtyBtn = event.target.closest(".btn-qty");
+
+  if (qtyBtn) {
+    // cú pháp dataset.id để lấy id loại vé trên html dùng data-id để lưu dữ liệu
+    const ticketTypeId = qtyBtn.dataset.id;
+    // data-delta="-1" -> bấm tăng giảm trên html
+    // parseInt chuyển đổi chuỗi thành số nguyên hệ thập phân(10)
+    const delta = parseInt(qtyBtn.dataset.delta, 10);
+
+    // Gán giá trị ban đầu cho object quantities={}
+    if (!quantities[ticketTypeId]) {
+      quantities[ticketTypeId] = 0;
     }
-  })
-  .catch((error) => console.error("Lỗi tải Navbar:", error));
+
+    // Lấy id + quantity
+    const buyQuantity = quantities[ticketTypeId] + delta;
+
+    // Kiểm tra điều kiện số lượng và gán hoàn thiện cho object quantities={}
+    if (buyQuantity >= 0) {
+      quantities[ticketTypeId] = buyQuantity;
+      // Hiển thị ra giao diện
+      const qtySpan = document.getElementById(`qty-${ticketTypeId}`);
+      if (qtySpan) {
+        qtySpan.innerText = buyQuantity;
+      }
+    }
+    return;
+  }
+
+  // Xử lý nút buynow
+  const buyNow = event.target.closest(".buy-btn");
+
+  if (buyNow) {
+    const ticketTypeId = buyNow.dataset.buy;
+
+    console.log("1. ID đọc từ nút Buy NOW là:", `'${ticketTypeId}'`);
+    console.log("2. Toàn bộ Object quantities hiện tại:", quantities);
+    console.log("3. Giá trị lấy ra được là:", quantities[ticketTypeId]);
+
+    const quantity = quantities[ticketTypeId] || 0;
+    const unitPrice = parseFloat(buyNow.dataset.price) || 0;
+
+    const title = buyNow.dataset.title;
+    const name = buyNow.dataset.name;
+
+    // Kiểm tra nghiệp vụ
+    if (quantity < 1 || quantity > 10) {
+      alert("Số lượng vé 1-10 vé");
+      return;
+    }
+
+    //Yêu cầu đăng nhập
+    const token = localStorage.getItem("token");
+    if (!token) {
+      alert("Vui lòng đăng nhập để mua vé");
+      const modalEl = document.getElementById("authModal");
+      if (modalEl && window.bootstrap) {
+        new bootstrap.Modal(modalEl).show();
+      } else {
+        console.error("Không tìm thấy thẻ modal");
+      }
+      return;
+    }
+
+    const totalPrice = unitPrice * quantity;
+
+    // Đóng gói dữ liệu
+    const dataCheckout = {
+      ticketTypeId: Number(ticketTypeId),
+      quantity: quantity,
+      unitPrice: unitPrice,
+      totalPrice: totalPrice,
+      title: title,
+      nameTicket: name,
+    };
+
+    // Lưu vào localStorage
+    localStorage.setItem("dataCheckout", JSON.stringify(dataCheckout));
+
+    // Chuyển trang
+    window.location.href = "checkout.html";
+  }
+});

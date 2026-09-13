@@ -22,9 +22,9 @@ function selectRole(role) {
   btnOrganizer.classList.toggle("active", !isBuyer);
 }
 
-//ham xử lý register
+//hàm xử lý register
 async function registerAccount(event) {
-  //chặn từ reaload lại trang
+  //chặn reaload lại trang
   event.preventDefault();
 
   //lấy dữ liệu từ html qua
@@ -82,9 +82,9 @@ async function registerAccount(event) {
         loginTabBtn.click();
       }
     }
+    // location.reload();
   } catch (err) {
     console.error(err);
-    ``;
     alert("Lỗi kết nối server");
   }
 }
@@ -121,13 +121,13 @@ async function loginAccount(event) {
       alert(data.message);
       return;
     }
-    //Lưu tok
-    // en vào localStorage
+    //Lưu token vào localStorage
     localStorage.setItem("token", data.token);
     localStorage.setItem("user", JSON.stringify(data.user));
 
     //Thông báo đăng nhập thành công
     alert(data.message);
+
     console.log(data);
 
     //Đóng auth-modal sau khi đăng nhập
@@ -138,12 +138,9 @@ async function loginAccount(event) {
       const modalInstance = bootstrap.Modal.getOrCreateInstance(auth_Modal);
       modalInstance.hide();
     } else {
-      console.error("Không timg thấy modal");
+      console.error("Không tìm thấy modal");
     }
-    const dropdown = document.getElementById("user-dropdown");
-    if (dropdown) {
-      dropdown.classList.toggle("d-none");
-    }
+    location.reload();
   } catch (err) {
     console.error(err);
     alert("Lỗi kết nối server");
@@ -151,12 +148,15 @@ async function loginAccount(event) {
 }
 
 function logout() {
-  localStorage.removeItem("token");
-  localStorage.removeItem("user");
+  localStorage.clear();
+  // localStorage.removeItem("token");
+  // localStorage.removeItem("user");
   console.log("logout thành công");
   window.location.href = "home.html";
   const dropdown = document.getElementById("user-dropdown");
   if (dropdown) {
     dropdown.classList.toggle("d-none");
   }
+  window.location.href = `${window.location.origin}/client/views/home.html`;
+  // window.location.reload(); f5 lại trang đang dứng
 }

@@ -22,10 +22,10 @@ async function register(req, res) {
     } = req.body;
 
     //Khai biến
-    const trimEmail = email?.trim();
-    const trimFullname = full_name?.trim();
-    const trimCompanyName = company_name?.trim();
-    const trimTaxCode = tax_code?.trim();
+    const clearEmail = email?.trim();
+    const clearFullname = full_name?.trim();
+    const clearCompanyName = company_name?.trim();
+    const clearTaxCode = tax_code?.trim();
     //Ký tự đặc biệt
     const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const uppercase = /[A-Z]/;
@@ -37,16 +37,15 @@ async function register(req, res) {
     const existingEmail = await prisma.users.findUnique({ where: { email } });
 
     //B1: Kiểm tra điều kiện
-
     if (!email || !password || !full_name) {
       return res
         .status(400)
         .json({ message: "Vui lòng nhập đầy đủ thông tin" });
     }
-    if (trimFullname.length < 2 || trimFullname.length > 50) {
+    if (clearFullname.length < 2 || clearFullname.length > 50) {
       return res.status(400).json({ message: "Tên phải từ 2 đến 50 ký tự" });
     }
-    if (!emailFormat.test(trimEmail)) {
+    if (!emailFormat.test(clearEmail)) {
       return res.status(400).json({ message: "Email không đúng định dạng" });
     }
     if (password.length < 6) {
@@ -54,7 +53,7 @@ async function register(req, res) {
         .status(400)
         .json({ message: "Mật khẩu phải có ít nhất 6 ký tự" });
     }
-
+    //test() kiểm tra dữ liệu có giống mẫu đã cấu hình hay không
     if (!uppercase.test(password) || !special.test(password)) {
       return res.status(400).json({
         message: "Mật khẩu Phải có ít nhất 1 chữ in hoa và 1 ký tự đặc biệt",
@@ -68,16 +67,28 @@ async function register(req, res) {
     if (existingEmail) {
       return res.status(400).json({ message: "Email đã tồn tại" });
     }
+    //Truy cập database
+    const existingTax_code = await prisma.role_requests.findFirst({
+      where: {
+        tax_code: tax_code,
+      },
+      select: { id: true },
+    });
+
     if (wants_organizer === true) {
-      if (!trimCompanyName || !trimTaxCode) {
+      if (!clearCompanyName || !clearTaxCode) {
         return res
           .status(400)
           .json({ message: "Nhập tên công ty hoặc mã số thuế" });
       }
-      if (!taxCodeFormat.test(trimTaxCode)) {
+      if (!taxCodeFormat.test(clearTaxCode)) {
         return res.status(400).json({ message: "Mã số thuế không hợp lệ" });
       }
+      if (existingTax_code) {
+        return res.status(400).json({ message: "Mã số thuế đã tồn tại" });
+      }
     }
+
     if (!agreedTerms) {
       return res
         .status(400)
@@ -90,9 +101,9 @@ async function register(req, res) {
 
     //Tạo User mới
     //Transaction (Giao dịch) là một cơ chế  =>
-    // gom nhiều câu lệnh Database lại thành một khối.
+    // gom nhiều câu lệnh Database lại thành một khối. 1 là tất cả phải đúng 2 không có gì đúng
     const newUser = await prisma.$transaction(async (tx) => {
-      //Tạo organizer mới với 3 trường dữ liệu
+      //Tạo 3 trường dữ liệu vào database
       const buyer = await tx.users.create({
         data: { email, password_hash, full_name },
       });
@@ -138,13 +149,13 @@ async function login(req, res) {
   try {
     const { email, password, agreedTermsLogin } = req.body;
 
-    if (!email && !password) {
+    if (!email || !password) {
       return res
         .status(400)
         .json({ message: "Vui lòng nhập đầy đủ thông tin" });
     }
     //Truy cập databse bằng ORM. Hàm findUnique chỉ chọn những có thuộc tính Unique hoặc Primary Key
-    //Lấy dữ liệu trong data base theo email, trả về 1 object đầy đủ thuộc tính của email đó
+    //Lấy dữ liệu trong database theo email, trả về 1 object đầy đủ thuộc tính của email đó
     const emailUser = await prisma.users.findUnique({ where: { email } });
 
     if (!emailUser) {
@@ -158,6 +169,7 @@ async function login(req, res) {
     if (!passwordValid) {
       return res.status(401).json({ message: "Sai email hoặc mật khẩu" });
     }
+
     //Truy vấn databse gán kết quả trả về cho statusOrganizer
     //Hàm findFirst({..}) Tìm và lấy ra đúng 1 dòng (bản ghi) đầu tiên trong Database thỏa mãn điều kiện.
     //Hàm findMany lấy nhiều
@@ -178,10 +190,16 @@ async function login(req, res) {
       }
       if (statusOrganizer.status === "rejected") {
         return res.status(403).json({
-          message: "Tài khoản bị tạm khóa. Liên hệ hotline đề được hỗ trợ",
+          message: "Tài khoản đã bị từ chối. Liên hệ hotline đề được hỗ trợ",
+        });
+      }
+      if (statusOrganizer.status === "suspended") {
+        return res.status(403).json({
+          message: "Tài khoản bị tạm ngưng. Liên hệ hotline đề được hỗ trợ",
         });
       }
     }
+
     if (!agreedTermsLogin) {
       return res
         .status(400)
@@ -204,6 +222,7 @@ async function login(req, res) {
         email: emailUser.email,
         full_name: emailUser.full_name,
         role: emailUser.role,
+        wallet: emailUser.wallet_address,
       },
     });
   } catch (err) {
@@ -212,4 +231,30 @@ async function login(req, res) {
   }
 }
 
-module.exports = { register, login };
+async function getMe(req, res) {
+  try {
+    //Lấy id user từ middleware chạy trước
+    //biến userId bên phải là tên field tạo bởi jwt khi đăng nhập
+    const userId = req.user.userId;
+
+    //truy cập dattabase tìm lại user theo id
+    const user = await prisma.users.findUnique({ where: { id: userId } });
+    if (!user) {
+      return res.status(404).json({ message: "Không tìm thấy user" });
+    }
+
+    res.status(200).json({
+      user: {
+        id: user.id,
+        email: user.email,
+        full_name: user.full_name,
+        role: user.role,
+      },
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Lỗi kết nối server" });
+  }
+}
+
+module.exports = { register, login, getMe };

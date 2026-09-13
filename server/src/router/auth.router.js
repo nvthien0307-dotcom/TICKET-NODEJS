@@ -1,9 +1,15 @@
 const express = require("express");
 const router = express.Router();
 const authController = require("../controllers/authController");
+const authMiddleware = require("../middleware/authMiddleware");
 
 router.post("/register", authController.register);
 router.post("/login", authController.login);
+router.get("/me", authMiddleware, authController.getMe);
 
+// Các Route bắt buộc đăng nhập (Private) -> Mới kẹp authMiddleware
+// Ví dụ: Lấy thông tin cá nhân, Đăng xuất, Đổi mật khẩu
+// router.get("/me", authMiddleware, authController.getProfile);
+// router.post("/logout", authMiddleware, authController.logout);
 
 module.exports = router;

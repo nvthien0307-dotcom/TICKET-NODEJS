@@ -198,7 +198,8 @@ img {
 .section-title {
   font-weight: 700;
   font-size: 1.4rem;
-  margin-bottom: 60px;
+  margin-top: 80px;
+  margin-bottom: 40px;
 }
 
 .bnt-top-month {
@@ -213,15 +214,21 @@ img {
   display: flex;
   align-items: center;
   gap: 12px;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  border: 1px solid #686768;
 }
 
 .collection-card .flex-fill {
   min-width: 0;
 }
 .collection-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   box-shadow: 0 0 10px rgba(180, 140, 239, 0.6);
-  border: 1px solid #0df16c;
+  border: 1px solid #9ef40a;
 }
 
 .collection-index {
@@ -305,6 +312,7 @@ img {
 
 .creator {
   width: 100%;
+  height: 240px;
   aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: 11px;
@@ -316,6 +324,7 @@ img {
   height: 100%;
   object-fit: cover;
   display: block;
+  object-position: center top;
 }
 
 /* 6. Join Banner */
@@ -468,9 +477,41 @@ footer ul li a:hover {
     height: 52px;
   }
 }
+/* Thanh chạy */
 
-/* The event carousel uses inline 20% columns for desktop.  On a phone that
-   leaves each card too narrow for its title and price. */
+.ticker-wrapper {
+  white-space: nowrap;
+  width: 100%;
+  border-top: 1px solid #3333335d;
+  border-bottom: 1px solid #3333335d;
+  /* background: linear-gradient(150deg, #3d3c3d, #686768); */
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  /* Chạy mượt trong 25 giây, lặp vô tận */
+  animation: scroll-ticker 25s linear infinite;
+}
+
+.ticker-content {
+  flex-shrink: 0;
+}
+
+.ticker-wrapper:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Trôi đúng chính xác 1 nửa chiều dài toàn track */
+    transform: translateX(-50%);
+  }
+}
+/* trên điện thoại */
 @media (max-width: 767.98px) {
   #creatorCarousel .row > .col-6 {
     width: 50% !important;
