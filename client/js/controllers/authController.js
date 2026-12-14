@@ -121,6 +121,7 @@ async function loginAccount(event) {
       alert(data.message);
       return;
     }
+    
     //Lưu token vào localStorage
     localStorage.setItem("token", data.token);
     localStorage.setItem("user", JSON.stringify(data.user));

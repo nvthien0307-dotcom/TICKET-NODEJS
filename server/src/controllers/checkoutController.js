@@ -37,6 +37,7 @@ async function checkOut(req, res) {
         where: { id: ticketId },
       }),
     ]);
+
     //Check tồn tại user
     if (!user) {
       return res.status(404).json({ message: "Không tìm thấy người dùng" });
@@ -69,7 +70,7 @@ async function checkOut(req, res) {
       const createdTicket = await tx.user_tickets.create({
         data: {
           user_id: Number(userId),
-          event_id: ticketType.events.id,
+          event_id: ticketType.event_id,
           ticket_type_id: ticketType.id,
           quantity: Number(quantity),
           total_price: totalPrice,
@@ -110,7 +111,9 @@ async function checkOut(req, res) {
       message: "Mua vé thành công",
     });
   } catch (error) {
-    return res.status(500).json({ message: "Lỗi server khi mua vé" });
+    //log ra terminal
+    console.error(error);
+    return res.status(500).json({ message: "Lỗi server khi mua vé BE" });
   }
 }
 module.exports = { checkOut };

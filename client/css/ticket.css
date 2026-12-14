@@ -58,6 +58,8 @@
   height: auto;
   margin-left: 40px;
   padding: 15px;
+  border: 1px solid rgba(101, 100, 100, 0.358);
+  border-radius: 20px;
 }
 
 .btn-view-nft {

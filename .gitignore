@@ -15,4 +15,4 @@ server/prisma/seed/createAdmin.js
 .DS_Store
 
 # VSCode workspace settings
-.vscode/
+.vscode

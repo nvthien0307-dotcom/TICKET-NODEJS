@@ -18,6 +18,7 @@ async function roleRequests() {
       alert("Không thể truy cập trang này");
       return;
     }
+
     const data = await res.json();
     const requests = data.request;
 
@@ -112,7 +113,7 @@ async function roleRequests() {
       .join("");
     document.getElementById("approved-list").innerHTML = htmlApproved;
 
-    //trạng thái tạm ngưng - xóa
+    //trạng thái tạm ngưng
     const htmlSuspened = suspendList
       .map((item) => {
         // 1. Lấy đúng key quan hệ từ Backend trả về
@@ -136,7 +137,7 @@ async function roleRequests() {
             <button type="button" class="btn btn-success btn-action d-inline-flex align-items-center" onclick="approveRequest(${item.id})">
               <i class="bi bi-check-circle me-1"></i>Mở
             </button>
-            <button type="button" class="btn btn-success btn-action d-inline-flex align-items-center border-danger bg-danger" onclick="removeRequest(${item.id})">
+            <button type="button" class="btn btn-success btn-action d-inline-flex align-items-center border-danger bg-danger">
               <i class="bi bi-check-circle me-1"></i>Xóa
             </button>
           </div>
@@ -144,7 +145,7 @@ async function roleRequests() {
       </tr>`;
       })
       .join("");
-      
+
     document.getElementById("suspened-list").innerHTML = htmlSuspened;
 
     //trạng thái từ chối
@@ -168,9 +169,8 @@ async function roleRequests() {
         <td class="text-end pe-4">
           <div class="d-flex justify-content-end gap-2">
           
-            <button type="button" class="btn btn-success btn-action d-inline-flex align-items-center" onclick="approveRequest(${item.id})">
-              <i class="bi bi-check-circle me-1"></i>
-            </button>
+            <button type="button" class="btn btn-success btn-action d-inline-flex align-items-center border-danger bg-danger" onclick="">
+              <i class="bi bi-check-circle me-1"></i>Xóa
           </div>
         </td>
       </tr>`;
@@ -304,5 +304,3 @@ async function suspendRequest(id) {
     alert("Lỗi kết nối server");
   }
 }
-
-async function removeRequest(id) {}

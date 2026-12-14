@@ -4,7 +4,8 @@ const router = express.Router();
 const adminController = require("../controllers/adminController");
 
 const authMiddleware = require("../middleware/authMiddleware");
-const adminMiddleware = require("../../middleware/adminMiddleware");
+const adminMiddleware = require("../middleware/adminMiddleware");
+
 router.get(
   "/roleRequests",
   authMiddleware,
@@ -17,7 +18,6 @@ router.put(
   adminMiddleware,
   adminController.approve,
 );
-
 router.put(
   "/roleRequests/:id/reject",
   authMiddleware,
@@ -29,12 +29,6 @@ router.put(
   authMiddleware,
   adminMiddleware,
   adminController.suspend,
-);
-router.delete(
-  "/roleRequests/:id/remove",
-  authMiddleware,
-  adminMiddleware,
-  adminController.remove,
 );
 
 module.exports = router;

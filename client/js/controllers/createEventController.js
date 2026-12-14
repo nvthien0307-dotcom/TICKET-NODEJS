@@ -42,18 +42,19 @@ async function createdEvent(event) {
     return;
   }
   //Lấy dữ liệu nhập vào từ ô input theo id
-  const elementIds = [
+  //Dùng conlections Set để gom các phần lại. Set không cho phép trùng lặp. set không phải Array thuần
+  const elementIds = new Set([
     "title",
     "description",
     "location",
     "banner_image",
     "start_time",
     "end_time",
-  ];
+  ]);
   //Lấy nhiều id cùng lúc
-  //Hàm reduce. Để gom(cộng dồn) các phần tử của mảng thành 1 giá trị default
-  // mà ta khai báo của tham số đứng trước. fromData là 1 object
-  const fromData = elementIds.reduce((elm, id) => {
+  //Hàm reduce. Để gom các phần tử của mảng thành 1 giá trị default
+  //mà ta khai báo của tham số đứng trước. fromData là 1 object
+  const fromData = [...elementIds].reduce((elm, id) => {
     const elId = document.getElementById(id);
     if (elId) {
       elm[id] = elId.value.trim();
@@ -66,9 +67,9 @@ async function createdEvent(event) {
 
   //Hàm querySelectorAll trả về một NodeList html có chỉ số như mảng nhưng không thể ->
   //gọi được các hàm xử lý mảng. Array.from chuyển đổi NodeList
-  //thành mảng chuẩn để gọi các hàm xủe lý mảng như  map(), reduce(), filler()..
+  //thành mảng chuẩn để gọi các hàm xử lý mảng như  map(), reduce(), filler()..
   const ticket_types = Array.from(tickCards).map((card) => {
-    //Toán tử Optional Chaining (?) -> phòng khi dữ liệu null dừng không đọc value để hỏi sập web
+    //Toán tử Optional Chaining (?) -> phòng khi dữ liệu null dừng không đọc value để khỏi sập web
     const name = card.querySelector(".ticket-name")?.value.trim() || "";
     const price = Number(card.querySelector(".ticket-price")?.value || 0);
     const total_quantity = Number(
@@ -106,12 +107,12 @@ async function createdEvent(event) {
   );
 
   if (invalidTicket) {
-    alert("Vui lòng điền đầy đủ Tên vé, Giá vé >= 0 và Số lượng > 0");
+    alert("Vui lòng điền đầy đủ Tên vé, Giá vé > 0 và Số lượng > 0");
     return;
   }
 
+  //Dùng toán tử Spread Operator (...) để phân rã phần tử đã gom từ reduce() ở trên
   const body = {
-    //Dùng toán tử ... để phân rã thuộc tính làm cặp key-value
     ...fromData,
     ticket_types,
   };
@@ -126,7 +127,7 @@ async function createdEvent(event) {
       body: JSON.stringify(body),
     });
 
-    // Nhận data và giải mã JSON từ backend trả về
+    // Nhận data và chuyển đổi JSON  thành objet js từ backend trả về
     const data = await res.json();
 
     // Nếu response không thành công status (400, 401, 403, 500...)

@@ -31,12 +31,10 @@ async function checkOut() {
 
   const ticketId = checkOutData.ticketTypeId;
   const quantity = checkOutData.quantity;
-  const tPrice = checkOutData.totalPrice;
 
   const body = {
     ticketId,
     quantity,
-    tPrice,
   };
 
   try {

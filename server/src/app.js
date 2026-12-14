@@ -14,8 +14,6 @@ const app = express();
 app.use(cors());
 
 // Cho phép Express đọc dữ liệu JSON từ request body
-// Ví dụ:
-// POST /api/events
 app.use(express.json());
 
 //Nhúng router vào

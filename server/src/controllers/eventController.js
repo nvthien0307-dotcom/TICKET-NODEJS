@@ -151,15 +151,12 @@ async function getEventById(req, res) {
         ticket_types: true,
       },
     });
-    const remaining =
-      eventRequest.ticket_types.total_quantity -
-      eventRequest.ticket_types.sold_quantity;
 
     if (!eventRequest) {
       return res.status(404).json({ message: "not found" });
     }
 
-    res.status(200).json({ event: eventRequest, remaining: remaining });
+    res.status(200).json({ event: eventRequest });
   } catch (err) {
     console.error("Lỗi tạo event:", err);
     return res.status(500).json({ message: "Lỗi kết nối server" });

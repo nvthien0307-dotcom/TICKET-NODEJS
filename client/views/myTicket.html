@@ -1,148 +1,115 @@
 <!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vé Của Tôi - NFTicket</title>
-    <!-- Bootstrap 5 CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <!-- FontAwesome Icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
-    />
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vé Của Tôi - NFTicket</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
 
-    <link rel="stylesheet" href="../css/auth-modal.css" />
-    <link rel="stylesheet" href="../css/home.css" />
-    <link rel="stylesheet" href="../css/ticket.css" />
-  </head>
-  <body>
-    <!-- Navbar Navigation -->
-    <nav>
-      <div id="navbar-placeholder"></div>
-    </nav>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-    <main class="br">
-      <!-- Container Chính -->
-      <div class="container py-4">
-        <!-- Tiêu đề & Thanh Lọc Vé -->
-        <div class="d-md-flex justify-content-between align-items-center mb-4">
-          <div>
-            <h3 class="fw-bold mb-1">Ví vé của tôi</h3>
-            <p class="text-secondary small mb-0">
-              Quản lý các NFT Ticket bạn đã sở hữu
-            </p>
-          </div>
+  <link rel="stylesheet" href="../css/auth-modal.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="../css/ticket.css" />
+</head>
 
-          <!-- Filter Buttons -->
-          <div class="btn-group mt-3 mt-md-0" role="group">
-            <button
-              type="button"
-              class="btn btn-outline-primary active"
-              data-filter="all"
-            >
-              Tất cả (<span id="countAll">0</span>)
-            </button>
+<body>
+  <!-- Navbar Navigation -->
+  <nav>
+    <div id="navbar-placeholder"></div>
+  </nav>
 
-            <button
-              type="button"
-              class="btn btn-outline-primary"
-              data-filter="used"
-            >
+  <main class="br">
+    <!-- Container Chính -->
+    <div class="container py-4">
+      <!-- Tiêu đề & Thanh Lọc Vé -->
+      <div class="d-md-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h3 class="fw-bold mb-1">Ví vé của tôi</h3>
+          <p class="text-secondary small mb-0">
+            Quản lý các NFT Ticket bạn đã sở hữu
+          </p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="btn-group mt-3 mt-md-0" role="group">
+          <button type="button" class="btn btn-outline-primary active" data-filter="all">
+            Tất cả
+            <button type="button" class="btn btn-outline-primary" data-filter="used">
               Đã sử dụng
             </button>
-          </div>
         </div>
+      </div>
 
-        <!-- Danh Sách Vé -->
-        <div class="row g-4" id="ticket-list">
-          <!-- render vé -->
-        </div>
+      <!-- Danh Sách Vé -->
+      <div class="row g-4" id="ticket-list">
+        <!-- render vé -->
 
-        <!-- Modal Chứa Mã QR Check-in -->
-        <div class="modal fade" id="qrModal" tabindex="-1" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered">
-            <div
-              class="modal-content bg-dark border border-secondary text-white"
-            >
-              <div class="modal-header border-secondary">
-                <h5 class="modal-title fw-bold" id="modalEventTitle">
-                  Thông tin Check-in
-                </h5>
-                <button
-                  type="button"
-                  class="btn-close btn-close-white"
-                  data-bs-dismiss="modal"
-                  aria-label="Close"
-                ></button>
-              </div>
-              <div class="modal-body text-center p-4">
-                <span
-                  class="badge badge-vip mb-3 px-3 py-1"
-                  id="modalTicketBadge"
-                  >PREMIUM PASS</span
-                >
+     
 
-                <div class="my-3">
-                  <div class="qr-placeholder p-3 shadow-lg">
-                    <!-- Sử dụng API sinh mã QR động -->
-                    <img
-                      id="modalQrImage"
-                      src=""
-                      alt="QR Checkin"
-                      class="img-fluid"
-                      style="width: 200px; height: 200px"
-                    />
-                  </div>
+
+
+      </div>
+
+      <!-- Modal Chứa Mã QR Check-in -->
+      <div class="modal fade" id="qrModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content bg-dark border border-secondary text-white">
+            <div class="modal-header border-secondary">
+              <h5 class="modal-title fw-bold" id="modalEventTitle">
+                Thông tin Check-in
+              </h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-4">
+              <span class="badge badge-vip mb-3 px-3 py-1" id="modalTicketBadge">PREMIUM PASS</span>
+
+              <div class="my-3">
+                <div class="qr-placeholder p-3 shadow-lg">
+                  <!-- Sử dụng API sinh mã QR động -->
+                  <img id="modalQrImage" src="" alt="QR Checkin" class="img-fluid"
+                    style="width: 200px; height: 200px" />
                 </div>
+              </div>
 
-                <p
-                  class="font-monospace fw-bold fs-5 text-info mb-1"
-                  id="modalTicketId"
-                >
-                  #NFT-XXXX
-                </p>
-                <p class="text-secondary small">
-                  Vui lòng xuất trình mã QR này tại cổng soạt vé để vào cửa.
-                </p>
-              </div>
-              <div class="modal-footer border-secondary justify-content-center">
-                <button
-                  type="button"
-                  class="btn btn-secondary px-4 rounded-3"
-                  data-bs-dismiss="modal"
-                >
-                  Đóng
-                </button>
-              </div>
+              <p class="font-monospace fw-bold fs-5 text-info mb-1" id="modalTicketId">
+                #NFT-XXXX
+              </p>
+              <p class="text-secondary small">
+                Vui lòng xuất trình mã QR này tại cổng soạt vé để vào cửa.
+              </p>
+            </div>
+            <div class="modal-footer border-secondary justify-content-center">
+              <button type="button" class="btn btn-secondary px-4 rounded-3" data-bs-dismiss="modal">
+                Đóng
+              </button>
             </div>
           </div>
         </div>
-
-
-        
       </div>
-    </main>
 
-    <!-- FOOTER -->
-    <footer>
-      <div id="footer-placeholder"></div>
-    </footer>
 
-    <!-- Bootstrap 5 JS Bundle -->
-    <!-- VÙNG CHÈN DỘNG AUTH MODAL -->
-    <div id="auth-placeholder"></div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../js/main.js"></script>
-    <script src="../js/controllers/authController.js"></script>
-    <script src="../js/controllers/myTicketController.js"></script>
-  </body>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div id="footer-placeholder"></div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <!-- VÙNG CHÈN DỘNG AUTH MODAL -->
+  <div id="auth-placeholder"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/controllers/authController.js"></script>
+  <script src="../js/controllers/myTicketController.js"></script>
+</body>
+
 </html>

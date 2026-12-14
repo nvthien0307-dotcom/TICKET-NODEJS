@@ -8,7 +8,7 @@ const prisma = require("../config/prisma");
 //hàm register
 async function register(req, res) {
   try {
-    //Kỹ thuật Object Destructuring(phân rã đối tượng của ES6)
+    //Kỹ thuật Object Destrucring(phân rã đối tượng của ES6)
     //req.body là đối tượng chứa all thông tin từ frontend gửi lên
     const {
       email,
@@ -21,11 +21,12 @@ async function register(req, res) {
       tax_code,
     } = req.body;
 
-    //Khai biến
+    //clear dữ liệu
     const clearEmail = email?.trim();
     const clearFullname = full_name?.trim();
     const clearCompanyName = company_name?.trim();
     const clearTaxCode = tax_code?.trim();
+
     //Ký tự đặc biệt
     const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const uppercase = /[A-Z]/;
@@ -36,7 +37,7 @@ async function register(req, res) {
     //Lấy dữ liệu trong data base theo email, trả về 1 object đầy đủ thuộc tính của email đó
     const existingEmail = await prisma.users.findUnique({ where: { email } });
 
-    //B1: Kiểm tra điều kiện
+    //Kiểm tra điều kiện
     if (!email || !password || !full_name) {
       return res
         .status(400)
@@ -53,12 +54,14 @@ async function register(req, res) {
         .status(400)
         .json({ message: "Mật khẩu phải có ít nhất 6 ký tự" });
     }
+
     //test() kiểm tra dữ liệu có giống mẫu đã cấu hình hay không
     if (!uppercase.test(password) || !special.test(password)) {
       return res.status(400).json({
         message: "Mật khẩu Phải có ít nhất 1 chữ in hoa và 1 ký tự đặc biệt",
       });
     }
+
     if (password !== confirmPassword) {
       return res.status(400).json({ message: "Mật khẩu xác nhận không khớp" });
     }
@@ -67,6 +70,7 @@ async function register(req, res) {
     if (existingEmail) {
       return res.status(400).json({ message: "Email đã tồn tại" });
     }
+
     //Truy cập database
     const existingTax_code = await prisma.role_requests.findFirst({
       where: {
@@ -81,6 +85,7 @@ async function register(req, res) {
           .status(400)
           .json({ message: "Nhập tên công ty hoặc mã số thuế" });
       }
+
       if (!taxCodeFormat.test(clearTaxCode)) {
         return res.status(400).json({ message: "Mã số thuế không hợp lệ" });
       }
@@ -159,8 +164,9 @@ async function login(req, res) {
     const emailUser = await prisma.users.findUnique({ where: { email } });
 
     if (!emailUser) {
-      return res.status(401).json({ message: "Sai email hoặc mật khẩu" });
+      return res.status(401).json({ message: "Tài khoản không tồn tại" });
     }
+
     const passwordValid = await bcrypt.compare(
       password,
       emailUser.password_hash,

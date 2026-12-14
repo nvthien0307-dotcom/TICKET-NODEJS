@@ -15,15 +15,18 @@ async function getInforTicket() {
       },
     });
 
+    //Lấy data từ backend trả về
     const data = await res.json();
+
     if (!res.ok) {
       alert(data.message || "Không thể lấy danh sách vé");
       return;
     }
-    const ticketInfor = data.tickets;
+    const ticketInfor = await data.userTickets;
+    const qrCode = await data.qrCode;
 
     // Nếu không có vé nào
-    if (ticketInfor.length === 0) {
+    if (!ticketInfor || ticketInfor.length === 0) {
       document.getElementById("ticket-list").innerHTML = `
     <div class="col-12 text-center text-white py-5">
       <p>Bạn chưa sở hữu vé nào.</p>
@@ -35,19 +38,17 @@ async function getInforTicket() {
     const html = ticketInfor
       .map((tk) => {
         //Rã thông tin từ backend trả về
-        const id = tk.id;
         const status = tk.status;
         const ticketTypeName = tk.ticket_types.name;
         const eventTitle = tk.events.title;
         const startTime = tk.events.start_time;
         const location = tk.events.location;
         const txHash = tk.tx_hash;
-        const qrCode = tk.qrCode;
         const quantity = tk.quantity;
 
         //render thông tin vé
         return `
-          <div class="col-lg-4 col-md-6 mb-4">
+          <div class="col-lg-4">
             <div class="nft-item">
               <!-- Khung hình vé Crystal Card -->
               <div class="crystal-card">
